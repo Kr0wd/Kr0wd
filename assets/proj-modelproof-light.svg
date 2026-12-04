@@ -1,34 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="442" height="195" viewBox="0 0 442 195" role="img" aria-label="ModelProof: llmops ci gate">
 <style>
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.s{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;fill:#1f2328}
-.k{fill:#0969da;font-weight:700} .d{fill:#afb8c1} .v{fill:#1f2328}
-.h{fill:#1a7f37;font-weight:700} .n{fill:#1f2328} .m2{fill:#59636e} .g{fill:#1a7f37;font-weight:700}
-.t{fill:#1f2328;font-weight:800} .b{font-weight:700}
+.sn{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700}
+.s{font-size:14px;fill:#1f2328} .nm{font-size:22px;fill:#1f2328}
+.k{fill:#0969da;font-weight:700} .d{fill:#8c959f} .v{fill:#1f2328} .n{fill:#1f2328} .m2{fill:#59636e}
+.t{fill:#1f2328;font-weight:800}
+@keyframes rise{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse,.bar{display:none}}
 </style>
-<rect x="0.5" y="0.5" width="441" height="194" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="441" height="194" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
 <path d="M17,7 H7 V17" fill="none" stroke="#0969da" stroke-width="1"/>
-<path d="M425,7 H435 V17" fill="none" stroke="#0969da" stroke-width="1"/>
-<path d="M17,188 H7 V178" fill="none" stroke="#0969da" stroke-width="1"/>
 <path d="M425,188 H435 V178" fill="none" stroke="#0969da" stroke-width="1"/>
-<text x="24" y="36" font-size="11" xml:space="preserve" class="m" textLength="92.4" lengthAdjust="spacing"><tspan class="k">LLMOPS CI GATE</tspan></text>
-<circle cx="416" cy="32" r="3.5" fill="#1a7f37"/><circle cx="416" cy="32" r="3.5" fill="none" stroke="#1a7f37" stroke-width="1.5" opacity="0"><animate attributeName="r" values="3.5;10" dur="2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2s" begin="0s" repeatCount="indefinite"/></circle>
-<text x="24" y="68" font-size="22" xml:space="preserve" class="m" textLength="132.0" lengthAdjust="spacing"><tspan class="t">ModelProof</tspan></text>
-<text x="24" y="92" font-size="12" xml:space="preserve" class="m" textLength="309.6" lengthAdjust="spacing"><tspan class="m2">Fails the build when a prompt or model swap</tspan></text>
-<text x="24" y="108" font-size="12" xml:space="preserve" class="m" textLength="252.0" lengthAdjust="spacing"><tspan class="m2">regresses quality, cost or latency.</tspan></text>
-<line x1="24" y1="118" x2="418" y2="118" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M73.2,140 H368.8" stroke="#afb8c1" stroke-width="1" fill="none"/>
-<path d="M73.2,140 H368.8" stroke="#0969da" stroke-width="1.5" fill="none" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="0.8s" repeatCount="indefinite"/></path>
-<g opacity="0"><circle r="5" fill="#1a7f37" fill-opacity=".25"/><circle r="2.5" fill="#1a7f37"/><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M73.2,140 H368.8"/><animate attributeName="opacity" dur="3s" begin="0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.85;1"/></g>
-<circle cx="73.2" cy="140" r="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
-<text x="73.2" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="54.0" lengthAdjust="spacing"><tspan class="n">Candidate</tspan></text>
-<circle cx="171.8" cy="140" r="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
-<text x="171.8" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="6.0" lengthAdjust="spacing"><tspan class="n">6</tspan></text>
-<text x="171.8" y="172" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="60.0" lengthAdjust="spacing"><tspan class="m2">Evaluators</tspan></text>
-<circle cx="270.2" cy="140" r="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
-<text x="270.2" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="30.0" lengthAdjust="spacing"><tspan class="n">Spend</tspan></text>
-<text x="270.2" y="172" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="18.0" lengthAdjust="spacing"><tspan class="m2">Cap</tspan></text>
-<circle cx="368.8" cy="140" r="4" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
-<text x="368.8" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="24.0" lengthAdjust="spacing"><tspan class="n">Exit</tspan></text>
-<text x="368.8" y="172" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="42.0" lengthAdjust="spacing"><tspan class="m2">0/1/2/3</tspan></text>
+<text x="24" y="34" font-size="12" xml:space="preserve" class="m" textLength="100.8" lengthAdjust="spacing"><tspan class="k">LLMOPS CI GATE</tspan></text>
+<text x="24" y="64" class="sn nm">ModelProof</text>
+<text x="24" y="90" font-size="13" xml:space="preserve" class="m" textLength="358.8" lengthAdjust="spacing"><tspan class="m2">Fails CI when a prompt or model swap regresses</tspan></text>
+<text x="24" y="108" font-size="13" xml:space="preserve" class="m" textLength="327.6" lengthAdjust="spacing"><tspan class="m2">quality, cost or latency; spend is capped.</tspan></text>
+<line x1="24" y1="122" x2="418" y2="122" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M73.2,144 H368.8" stroke="#8c959f" stroke-width="1" fill="none"/>
+<circle cx="73.2" cy="144" r="4" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+<text x="73.2" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="59.4" lengthAdjust="spacing"><tspan class="n">Candidate</tspan></text>
+<circle cx="171.8" cy="144" r="4" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+<text x="171.8" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="6.6" lengthAdjust="spacing"><tspan class="n">6</tspan></text>
+<text x="171.8" y="179" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="66.0" lengthAdjust="spacing"><tspan class="m2">Evaluators</tspan></text>
+<circle cx="270.2" cy="144" r="4" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+<text x="270.2" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="33.0" lengthAdjust="spacing"><tspan class="n">Spend</tspan></text>
+<text x="270.2" y="179" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="19.8" lengthAdjust="spacing"><tspan class="m2">Cap</tspan></text>
+<circle cx="368.8" cy="144" r="4" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+<text x="368.8" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="26.4" lengthAdjust="spacing"><tspan class="n">Exit</tspan></text>
+<text x="368.8" y="179" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="46.2" lengthAdjust="spacing"><tspan class="m2">0/1/2/3</tspan></text>
+<g class="pulse" opacity="0"><circle r="5" fill="#0969da" fill-opacity=".2"/><circle r="2.5" fill="#0969da"/><animateMotion dur="4.0s" begin="3.3s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.001;0.5;1" path="M73.2,144 H368.8"/><animate attributeName="opacity" dur="4.0s" begin="3.3s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.001;0.031;0.470;0.5;1"/></g>
 </svg>
