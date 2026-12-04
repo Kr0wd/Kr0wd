@@ -66,11 +66,11 @@ def fetch_repos() -> list[dict]:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def mono(x: float, y: float, parts: list[tuple[str, str]]) -> str:
+def mono(x: float, y: float, parts: list[tuple[str, str]], cls: str = "m") -> str:
     """One text run; textLength pins every character to CW so columns cannot drift."""
     n = sum(len(t) for _, t in parts)
     spans = "".join(f'<tspan class="{c}">{escape(t)}</tspan>' for c, t in parts)
-    return (f'<text x="{x}" y="{y}" xml:space="preserve" class="m" '
+    return (f'<text x="{x}" y="{y}" xml:space="preserve" class="{cls}" '
             f'textLength="{n * CW:.1f}" lengthAdjust="spacing">{spans}</text>')
 
 
@@ -99,6 +99,15 @@ def render(theme: str, rows: list[tuple[str, str]]) -> str:
         f".s{{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;fill:{c['fg']}}}",
         f".k{{fill:{c['key']};font-weight:700}} .d{{fill:{c['dim']}}} .v{{fill:{c['fg']}}}",
         f".h{{fill:{c['ok']};font-weight:700}} .n{{fill:{c['fg']}}} .m2{{fill:{c['mute']}}}",
+        "@keyframes lineIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}",
+        "@keyframes blink{0%,49.9%{opacity:1}50%,100%{opacity:0}}",
+        "@keyframes pulse{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.6}}",
+        # "both" keeps a row hidden during its stagger delay, then holds the final state
+        ".row{animation:lineIn .28s ease-out both}",
+        *[f".row-{i}{{animation-delay:{i * 45}ms}}" for i in range(len(rows) + 2)],
+        f".cur{{fill:{c['ok']};animation:blink 1s steps(2,start) infinite}}",
+        f".ring{{fill:none;stroke:{c['key']};stroke-width:1;animation:pulse 4s ease-in-out infinite}}",
+        "@media (prefers-reduced-motion:reduce){.row,.cur,.ring{animation:none}}",
         "</style>",
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="{c["bg"]}" stroke="{c["line"]}" stroke-width="1"/>',
         f'<line x1="{LEFT + 0.5}" y1="1" x2="{LEFT + 0.5}" y2="{H - 1}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>',
@@ -114,18 +123,31 @@ def render(theme: str, rows: list[tuple[str, str]]) -> str:
                     x = x0 + (i * 6 + m.start()) * cell + d
                     out.append(f'<rect x="{x}" y="{y0 + r * cell + d}" width="{len(m.group()) * cell}" height="{cell}" fill="{fill}"/>')
     out.append("</g>")
+    out.append(f'<rect class="ring" x="{x0 - 12}" y="{y0 - 12}" width="{29 * cell + off + 24}" height="{7 * cell + off + 24}" rx="4"/>')
     out.append(f'<text x="{x0}" y="138" class="s">Rahul K J</text>')
 
+    base, step = 172, 16
     for i, parts in enumerate(TOPOLOGY):
-        out.append(mono(x0, 172 + i * 16, [("m2" if t == "m" else "n", s) for t, s in parts]))
+        out.append(mono(x0, base + i * step, [("m2" if t == "m" else "n", s) for t, s in parts]))
+
+    # Signal dots ride the connector between consecutive boxes (box rows 0, 3, 6, 9).
+    cx = x0 + 7 * CW + CW / 2
+    for seg, color in enumerate((c["ok"], c["key"], c["ok"])):
+        top, bot = base + 3 * seg * step + 4, base + 3 * (seg + 1) * step - 12
+        out.append(
+            f'<g opacity="0"><circle r="5" fill="{color}" fill-opacity=".25"/><circle r="2.5" fill="{color}"/>'
+            f'<animateMotion dur="1.8s" begin="{seg * 0.6}s" repeatCount="indefinite" path="M{cx:.1f},{top} V{bot}"/>'
+            f'<animate attributeName="opacity" dur="1.8s" begin="{seg * 0.6}s" repeatCount="indefinite" '
+            f'values="0;1;1;0" keyTimes="0;0.15;0.85;1"/></g>')
 
     rx, y = LEFT + 24, 64
-    out.append(mono(rx, y, [("h", "kr0wd@systems")]))
-    out.append(mono(rx, y + 24, [("d", "-" * 13)]))
+    out.append(mono(rx, y, [("h", "kr0wd@systems")], "m row row-0"))
+    out.append(f'<text x="{rx + 13 * CW + 2:.1f}" y="{y}" class="m cur">▋</text>')
+    out.append(mono(rx, y + 24, [("d", "-" * 13)], "m row row-1"))
     for i, (key, val) in enumerate(rows):
         dots = "." * (PREFIX - len(key) - 2)
         assert len(dots) >= 3, key
-        out.append(mono(rx, y + 56 + i * 24, [("k", key), ("d", f" {dots} "), ("v", val)]))
+        out.append(mono(rx, y + 56 + i * 24, [("k", key), ("d", f" {dots} "), ("v", val)], f"m row row-{i + 2}"))
     out.append("</svg>")
     svg = "\n".join(out) + "\n"
     ET.fromstring(svg)  # fail the build on malformed XML

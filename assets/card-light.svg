@@ -4,6 +4,24 @@
 .s{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;fill:#1f2328}
 .k{fill:#0969da;font-weight:700} .d{fill:#afb8c1} .v{fill:#1f2328}
 .h{fill:#1a7f37;font-weight:700} .n{fill:#1f2328} .m2{fill:#59636e}
+@keyframes lineIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
+@keyframes blink{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes pulse{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.6}}
+.row{animation:lineIn .28s ease-out both}
+.row-0{animation-delay:0ms}
+.row-1{animation-delay:45ms}
+.row-2{animation-delay:90ms}
+.row-3{animation-delay:135ms}
+.row-4{animation-delay:180ms}
+.row-5{animation-delay:225ms}
+.row-6{animation-delay:270ms}
+.row-7{animation-delay:315ms}
+.row-8{animation-delay:360ms}
+.row-9{animation-delay:405ms}
+.row-10{animation-delay:450ms}
+.cur{fill:#1a7f37;animation:blink 1s steps(2,start) infinite}
+.ring{fill:none;stroke:#0969da;stroke-width:1;animation:pulse 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.row,.cur,.ring{animation:none}}
 </style>
 <rect x="0.5" y="0.5" width="899" height="379" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
 <line x1="360.5" y1="1" x2="360.5" y2="379" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
@@ -141,6 +159,7 @@
 <rect x="315" y="90" width="10" height="10" fill="#0969da"/>
 <rect x="275" y="100" width="40" height="10" fill="#0969da"/>
 </g>
+<rect class="ring" x="23" y="28" width="317" height="97" rx="4"/>
 <text x="35" y="138" class="s">Rahul K J</text>
 <text x="35" y="172" xml:space="preserve" class="m" textLength="218.4" lengthAdjust="spacing"><tspan class="n">[ StreamForge ]</tspan><tspan class="m2">  ingest, DLQ</tspan></text>
 <text x="35" y="188" xml:space="preserve" class="m" textLength="62.4" lengthAdjust="spacing"><tspan class="m2">       |</tspan></text>
@@ -152,15 +171,19 @@
 <text x="35" y="284" xml:space="preserve" class="m" textLength="62.4" lengthAdjust="spacing"><tspan class="m2">       |</tspan></text>
 <text x="35" y="300" xml:space="preserve" class="m" textLength="62.4" lengthAdjust="spacing"><tspan class="m2">       v</tspan></text>
 <text x="35" y="316" xml:space="preserve" class="m" textLength="249.6" lengthAdjust="spacing"><tspan class="n">[ ModelProof  ]</tspan><tspan class="m2">  spend cap, gate</tspan></text>
-<text x="384" y="64" xml:space="preserve" class="m" textLength="101.4" lengthAdjust="spacing"><tspan class="h">kr0wd@systems</tspan></text>
-<text x="384" y="88" xml:space="preserve" class="m" textLength="101.4" lengthAdjust="spacing"><tspan class="d">-------------</tspan></text>
-<text x="384" y="120" xml:space="preserve" class="m" textLength="358.8" lengthAdjust="spacing"><tspan class="k">Role</tspan><tspan class="d"> ........... </tspan><tspan class="v">AI Systems &amp; Backend Engineer</tspan></text>
-<text x="384" y="144" xml:space="preserve" class="m" textLength="483.6" lengthAdjust="spacing"><tspan class="k">Domain</tspan><tspan class="d"> ......... </tspan><tspan class="v">Guardrailed Agents, RAG, LLMOps, Streaming ML</tspan></text>
-<text x="384" y="168" xml:space="preserve" class="m" textLength="358.8" lengthAdjust="spacing"><tspan class="k">Languages</tspan><tspan class="d"> ...... </tspan><tspan class="v">Python, TypeScript, SQL, Bash</tspan></text>
-<text x="384" y="192" xml:space="preserve" class="m" textLength="460.2" lengthAdjust="spacing"><tspan class="k">AI.Runtime</tspan><tspan class="d"> ..... </tspan><tspan class="v">LangGraph, pgvector, Pydantic, MLflow, NIM</tspan></text>
-<text x="384" y="216" xml:space="preserve" class="m" textLength="468.0" lengthAdjust="spacing"><tspan class="k">Infra.Data</tspan><tspan class="d"> ..... </tspan><tspan class="v">FastAPI, Kafka, PostgreSQL, Docker, Actions</tspan></text>
-<text x="384" y="240" xml:space="preserve" class="m" textLength="468.0" lengthAdjust="spacing"><tspan class="k">Invariants</tspan><tspan class="d"> ..... </tspan><tspan class="v">Citation Gates, SSRF Guard, Spend Caps, DLQ</tspan></text>
-<text x="384" y="264" xml:space="preserve" class="m" textLength="483.6" lengthAdjust="spacing"><tspan class="k">Verification</tspan><tspan class="d"> ... </tspan><tspan class="v">945+ automated tests across CI-gated releases</tspan></text>
-<text x="384" y="288" xml:space="preserve" class="m" textLength="327.6" lengthAdjust="spacing"><tspan class="k">Public.Repos</tspan><tspan class="d"> ... </tspan><tspan class="v">15 (13 original), 0 stars</tspan></text>
-<text x="384" y="312" xml:space="preserve" class="m" textLength="241.8" lengthAdjust="spacing"><tspan class="k">Last.Sync</tspan><tspan class="d"> ...... </tspan><tspan class="v">2026-12-04 UTC</tspan></text>
+<g opacity="0"><circle r="5" fill="#1a7f37" fill-opacity=".25"/><circle r="2.5" fill="#1a7f37"/><animateMotion dur="1.8s" begin="0.0s" repeatCount="indefinite" path="M93.5,176 V208"/><animate attributeName="opacity" dur="1.8s" begin="0.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.85;1"/></g>
+<g opacity="0"><circle r="5" fill="#0969da" fill-opacity=".25"/><circle r="2.5" fill="#0969da"/><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M93.5,224 V256"/><animate attributeName="opacity" dur="1.8s" begin="0.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.85;1"/></g>
+<g opacity="0"><circle r="5" fill="#1a7f37" fill-opacity=".25"/><circle r="2.5" fill="#1a7f37"/><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M93.5,272 V304"/><animate attributeName="opacity" dur="1.8s" begin="1.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.85;1"/></g>
+<text x="384" y="64" xml:space="preserve" class="m row row-0" textLength="101.4" lengthAdjust="spacing"><tspan class="h">kr0wd@systems</tspan></text>
+<text x="487.4" y="64" class="m cur">▋</text>
+<text x="384" y="88" xml:space="preserve" class="m row row-1" textLength="101.4" lengthAdjust="spacing"><tspan class="d">-------------</tspan></text>
+<text x="384" y="120" xml:space="preserve" class="m row row-2" textLength="358.8" lengthAdjust="spacing"><tspan class="k">Role</tspan><tspan class="d"> ........... </tspan><tspan class="v">AI Systems &amp; Backend Engineer</tspan></text>
+<text x="384" y="144" xml:space="preserve" class="m row row-3" textLength="483.6" lengthAdjust="spacing"><tspan class="k">Domain</tspan><tspan class="d"> ......... </tspan><tspan class="v">Guardrailed Agents, RAG, LLMOps, Streaming ML</tspan></text>
+<text x="384" y="168" xml:space="preserve" class="m row row-4" textLength="358.8" lengthAdjust="spacing"><tspan class="k">Languages</tspan><tspan class="d"> ...... </tspan><tspan class="v">Python, TypeScript, SQL, Bash</tspan></text>
+<text x="384" y="192" xml:space="preserve" class="m row row-5" textLength="460.2" lengthAdjust="spacing"><tspan class="k">AI.Runtime</tspan><tspan class="d"> ..... </tspan><tspan class="v">LangGraph, pgvector, Pydantic, MLflow, NIM</tspan></text>
+<text x="384" y="216" xml:space="preserve" class="m row row-6" textLength="468.0" lengthAdjust="spacing"><tspan class="k">Infra.Data</tspan><tspan class="d"> ..... </tspan><tspan class="v">FastAPI, Kafka, PostgreSQL, Docker, Actions</tspan></text>
+<text x="384" y="240" xml:space="preserve" class="m row row-7" textLength="468.0" lengthAdjust="spacing"><tspan class="k">Invariants</tspan><tspan class="d"> ..... </tspan><tspan class="v">Citation Gates, SSRF Guard, Spend Caps, DLQ</tspan></text>
+<text x="384" y="264" xml:space="preserve" class="m row row-8" textLength="483.6" lengthAdjust="spacing"><tspan class="k">Verification</tspan><tspan class="d"> ... </tspan><tspan class="v">945+ automated tests across CI-gated releases</tspan></text>
+<text x="384" y="288" xml:space="preserve" class="m row row-9" textLength="327.6" lengthAdjust="spacing"><tspan class="k">Public.Repos</tspan><tspan class="d"> ... </tspan><tspan class="v">15 (13 original), 0 stars</tspan></text>
+<text x="384" y="312" xml:space="preserve" class="m row row-10" textLength="241.8" lengthAdjust="spacing"><tspan class="k">Last.Sync</tspan><tspan class="d"> ...... </tspan><tspan class="v">2026-12-04 UTC</tspan></text>
 </svg>
