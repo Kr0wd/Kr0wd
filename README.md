@@ -1,17 +1,43 @@
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+  <img src="./assets/banner-light.svg" alt="Rahul K J // KR0WD: AI systems and distributed infrastructure engineer" width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/card-light.svg">
-  <img src="./assets/card-light.svg" alt="kr0wd@systems: AI Systems and Backend Engineer" width="900">
+  <img src="./assets/card-light.svg" alt="kr0wd@systems: AI Systems and Backend Engineer" width="100%">
 </picture>
 
 ### Selected AI & Distributed Systems
 
-| System | Stack | Primitives and guarantees |
-| :--- | :--- | :--- |
-| [OpsPilot](https://github.com/Kr0wd/OpsPilot) | FastAPI, LangGraph, PostgreSQL | Incident investigation where a hypothesis citing no real evidence id is discarded and shown as a gap. Only an approver token can execute a recovery, once, from an allow-listed catalog. The audit log is protected by database triggers. |
-| [AegisGraph](https://github.com/Kr0wd/AegisGraph) | FastAPI, LangGraph, pgvector | Threat-intel investigation with evidence, verdict and narrative kept separate. The verdict comes from deterministic rules (`risk-v1`), never the LLM. Submitted indicators pass an SSRF check. `audit_log` is append-only. |
-| [ModelProof](https://github.com/Kr0wd/ModelProof) | FastAPI, Pydantic, SQLite or PostgreSQL | CI release gate scored by six deterministic evaluators, with no LLM judge. Baselines are validated before use. The gate exits `0`, `1`, `2` or `3`. `REAL_MAX_CALLS` caps HTTP requests per run, retries included. |
-| [StreamForge](https://github.com/Kr0wd/StreamForge) | Kafka, PostgreSQL, MLflow | Malformed events are parked in `events.dlq` with their reason. Offsets and events commit in one Postgres transaction. `Settings.validate()` rejects bad config before any connection. |
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/Kr0wd/OpsPilot"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-opspilot-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-opspilot-light.svg">
+      <img src="./assets/proj-opspilot-light.svg" alt="OpsPilot" width="100%">
+    </picture></a></td>
+    <td width="50%"><a href="https://github.com/Kr0wd/AegisGraph"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-aegisgraph-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-aegisgraph-light.svg">
+      <img src="./assets/proj-aegisgraph-light.svg" alt="AegisGraph" width="100%">
+    </picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/Kr0wd/ModelProof"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-modelproof-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-modelproof-light.svg">
+      <img src="./assets/proj-modelproof-light.svg" alt="ModelProof" width="100%">
+    </picture></a></td>
+    <td width="50%"><a href="https://github.com/Kr0wd/StreamForge"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-streamforge-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-streamforge-light.svg">
+      <img src="./assets/proj-streamforge-light.svg" alt="StreamForge" width="100%">
+    </picture></a></td>
+  </tr>
+</table>
 
 ### Earlier & Foundational Work
 

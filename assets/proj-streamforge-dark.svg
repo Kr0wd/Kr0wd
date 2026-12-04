@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="195" viewBox="0 0 442 195" role="img" aria-label="StreamForge: streaming ml">
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.s{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;fill:#e6edf3}
+.k{fill:#58a6ff;font-weight:700} .d{fill:#484f58} .v{fill:#e6edf3}
+.h{fill:#3fb950;font-weight:700} .n{fill:#e6edf3} .m2{fill:#8b949e} .g{fill:#3fb950;font-weight:700}
+.t{fill:#e6edf3;font-weight:800} .b{font-weight:700}
+</style>
+<rect x="0.5" y="0.5" width="441" height="194" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<path d="M17,7 H7 V17" fill="none" stroke="#58a6ff" stroke-width="1"/>
+<path d="M425,7 H435 V17" fill="none" stroke="#58a6ff" stroke-width="1"/>
+<path d="M17,188 H7 V178" fill="none" stroke="#58a6ff" stroke-width="1"/>
+<path d="M425,188 H435 V178" fill="none" stroke="#58a6ff" stroke-width="1"/>
+<text x="24" y="36" font-size="11" xml:space="preserve" class="m" textLength="79.2" lengthAdjust="spacing"><tspan class="k">STREAMING ML</tspan></text>
+<circle cx="416" cy="32" r="3.5" fill="#3fb950"/><circle cx="416" cy="32" r="3.5" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0"><animate attributeName="r" values="3.5;10" dur="2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2s" begin="0s" repeatCount="indefinite"/></circle>
+<text x="24" y="68" font-size="22" xml:space="preserve" class="m" textLength="145.2" lengthAdjust="spacing"><tspan class="t">StreamForge</tspan></text>
+<text x="24" y="92" font-size="12" xml:space="preserve" class="m" textLength="367.2" lengthAdjust="spacing"><tspan class="m2">Bad events park in a dead-letter topic; offsets and</tspan></text>
+<text x="24" y="108" font-size="12" xml:space="preserve" class="m" textLength="302.4" lengthAdjust="spacing"><tspan class="m2">events commit in one Postgres transaction.</tspan></text>
+<line x1="24" y1="118" x2="418" y2="118" stroke="#30363d" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M89.7,140 H352.3" stroke="#484f58" stroke-width="1" fill="none"/>
+<path d="M89.7,140 H352.3" stroke="#58a6ff" stroke-width="1.5" fill="none" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="0.8s" repeatCount="indefinite"/></path>
+<g opacity="0"><circle r="5" fill="#3fb950" fill-opacity=".25"/><circle r="2.5" fill="#3fb950"/><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M89.7,140 H352.3"/><animate attributeName="opacity" dur="3s" begin="0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.85;1"/></g>
+<circle cx="89.7" cy="140" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="89.7" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="30.0" lengthAdjust="spacing"><tspan class="n">Kafka</tspan></text>
+<circle cx="221.0" cy="140" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="221.0" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="36.0" lengthAdjust="spacing"><tspan class="n">MLflow</tspan></text>
+<circle cx="352.3" cy="140" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="352.3" y="160" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="90.0" lengthAdjust="spacing"><tspan class="n">Atomic Postgres</tspan></text>
+<text x="352.3" y="172" font-size="10" xml:space="preserve" class="m" text-anchor="middle" textLength="72.0" lengthAdjust="spacing"><tspan class="m2">/ events.dlq</tspan></text>
+</svg>

@@ -24,5 +24,5 @@ jobs:
         run: |
           git config user.name "Rahul K J"
           git config user.email "138092079+Kr0wd@users.noreply.github.com"
-          git add assets/card-dark.svg assets/card-light.svg README.md
+          git add assets/*.svg README.md
           git diff --staged --quiet || (git commit -m "chore: refresh profile" && git push)
