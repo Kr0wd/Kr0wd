@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from html import escape
 
 USER = "Kr0wd"
+ASSET_V = 11  # cache-buster appended to every .svg reference in README.md
 FLAGSHIP = {"Kr0wd", "OpsPilot", "AegisGraph", "ModelProof", "StreamForge"}
 
 LEFT = 360
@@ -142,9 +143,9 @@ def pulse(color: str, path: str, cycle: float, begin: float, s: float, e: float)
 def banner(theme: str) -> str:
     c = THEMES[theme]
     W, H, M = 900, 156, 32
-    title, sub = "RAHUL K J // KR0WD", "Four public systems. One enforced invariant each."
+    title, sub = "RAHUL K J // KR0WD", "AI ENGINEER & SOFTWARE DEVELOPER"
     glint = c["fg"] if theme == "dark" else c["key"]
-    out = open_svg(W, H, "Rahul K J, KR0WD: four public systems, one enforced invariant each", c, [
+    out = open_svg(W, H, "Rahul K J, KR0WD: AI engineer and software developer", c, [
         f".title{{animation:spring .9s {EASE22} both}} .sub{{animation:spring .7s {EASE22} .25s both}}",
         ".halo{animation:radar 2.8s ease-out infinite both}",
     ])
@@ -163,8 +164,8 @@ def banner(theme: str) -> str:
         "</defs>",
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="5" fill="url(#gb)"/>',
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="5" fill="url(#spec)" mask="url(#gm)" opacity=".55"/>',
-        T(M, 76, [("t", title)], "m title", 48),
-        f'<text x="{M}" y="112" font-size="16" class="sn m2 sub">{escape(sub)}</text>',
+        T(W / 2, 76, [("t", title)], "m title", 48, "middle"),
+        T(W / 2, 112, [("m2", sub)], "m sub", 14, "middle"),
         # live indicator: steady dot with an expanding ring
         f'<circle cx="{W - M - 8}" cy="36" r="4" fill="{c["key"]}"/>',
         f'<circle class="o halo" cx="{W - M - 8}" cy="36" r="4" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>',
@@ -179,13 +180,13 @@ def spec_rows(repos: list[dict], date: str) -> list[tuple[str, str]]:
     own = [r for r in repos if not r["fork"]]
     stars = sum(r["stargazers_count"] for r in own)
     return [
-        ("Role", "AI Systems & Visual Design Engineer"),
-        ("Systems", "Guardrailed Agents, RAG, LLMOps, Streaming"),
-        ("Languages", "Python, TypeScript, JavaScript, SQL, C, Bash"),
-        ("AI.Stack", "LangGraph, pgvector, Pydantic, MLflow, NIM"),
-        ("Infra", "FastAPI, Kafka, PostgreSQL, Docker, Actions"),
-        ("Craft", "UI Architecture, SVG Motion, Live VJ Systems"),
-        ("Research", "IEEE Published · ICIET 1st Prize (Security)"),
+        ("Role", "AI Engineer & Software Developer"),
+        ("Focus", "Guardrailed Agents, RAG, LLMOps, Streaming ML"),
+        ("Languages", "Python, TypeScript, JavaScript, Java, Dart, SQL, C"),
+        ("AI.Stack", "LangGraph, pgvector, TensorFlow, XGBoost, MLflow"),
+        ("Backend", "FastAPI, Flask, Node.js, PostgreSQL, Kafka, Docker"),
+        ("Frontend", "React 19, Flutter, Vite, SVG Motion, Figma"),
+        ("Research", "IEEE ICIET 2026 \u00b7 Best Paper & 1st Prize (Security)"),
         ("Repos", f"{len(repos)} public ({len(own)} original), {stars} stars"),
         ("Synced", f"{date} UTC"),
     ]
@@ -265,7 +266,7 @@ def card(theme: str, rows: list[tuple[str, str]]) -> str:
     for i, (key, val) in enumerate(rows):
         dots = "." * (PREFIX - len(key) - 2)
         assert len(dots) >= 3, key
-        out.append(T(rx, y + 56 + i * 24, [("k", key), ("d", f" {dots} "), ("v", val)], f"m row row-{i + 2}"))
+        out.append(T(rx, y + 56 + i * 24, [("k", key), ("d", f" {dots} "), ("v", val)], f"m row row-{i + 2}", 12))
     return close_svg(out)
 
 
@@ -315,34 +316,33 @@ def project(theme: str, idx: int, spec: tuple) -> str:
 
 # ---------- languages & capabilities bento ----------
 
+# (item, brand colours); two colours draw a split indicator
 STACK = [
-    ("01 // LANGUAGES", ["Python", "TypeScript", "JavaScript", "SQL", "C", "Bash"]),
-    ("02 // AI & RETRIEVAL", ["LangGraph", "pgvector", "Pydantic", "MLflow", "NVIDIA NIM", "XGBoost \u00b7 CNN-BiLSTM"]),
-    ("03 // INFRA & DATA", ["FastAPI", "Apache Kafka", "PostgreSQL", "Docker", "GitHub Actions", "Linux / WSL2"]),
-    ("04 // DESIGN & FRONTEND", ["React", "Next.js", "SVG / CSS Motion", "UI Architecture", "Real-Time Visuals"]),
+    ("01 // LANGUAGES", [
+        ("Python", ("#3776AB", "#FFD43B")), ("TypeScript", ("#3178C6",)), ("JavaScript", ("#F7DF1E",)),
+        ("Java", ("#ED8B00",)), ("Dart", ("#0175C2",)), ("SQL", ("#E38C00",)),
+        ("C / HTML5 / CSS3", ("#A8B9CC", "#E34F26"))]),
+    ("02 // AI, AGENTS & ML", [
+        ("LangGraph", ("#2DD4BF",)), ("pgvector \u00b7 fastembed", ("#336791",)), ("TensorFlow \u00b7 Keras", ("#FF6F00",)),
+        ("XGBoost \u00b7 scikit-learn", ("#EE4C2C",)), ("MLflow \u00b7 Evidently", ("#0194E2",)), ("Anthropic SDK", ("#D97757",))]),
+    ("03 // BACKEND & INFRA", [
+        ("FastAPI \u00b7 Flask", ("#009688",)), ("Node.js \u00b7 Express", ("#339933",)), ("PostgreSQL \u00b7 DuckDB", ("#4169E1",)),
+        ("Apache Kafka \u00b7 Airflow", ("#E44D26",)), ("Docker \u00b7 OpenTelemetry", ("#2496ED",)),
+        ("AWS \u00b7 Azure \u00b7 GitHub CI", ("#FF9900",))]),
+    ("04 // FRONTEND & VISUALS", [
+        ("React 19 \u00b7 Vite", ("#61DAFB",)), ("Flutter (BLoC)", ("#02569B",)), ("SVG \u00b7 CSS Motion", ("#38BDF8",)),
+        ("Figma \u00b7 Illustrator", ("#A259FF",)), ("Live VJ Visual Systems", ("#FF4081",))]),
 ]
-
-
-def micro(kind: int, cx: float, cy: float, col: str) -> str:
-    """6px-radius geometric glyph; the shape varies by row so each tile reads as its own mark."""
-    k = kind % 5
-    if k == 0:
-        return f'<rect x="{cx - 4}" y="{cy - 4}" width="8" height="8" fill="none" stroke="{col}" stroke-width="1.5"/>'
-    if k == 1:
-        return f'<path d="M{cx},{cy - 5} L{cx + 5},{cy + 4} H{cx - 5} Z" fill="none" stroke="{col}" stroke-width="1.5" stroke-linejoin="round"/>'
-    if k == 2:
-        return f'<circle cx="{cx}" cy="{cy}" r="4.5" fill="none" stroke="{col}" stroke-width="1.5"/>'
-    if k == 3:
-        return f'<path d="M{cx},{cy - 5} L{cx + 5},{cy} L{cx},{cy + 5} L{cx - 5},{cy} Z" fill="none" stroke="{col}" stroke-width="1.5" stroke-linejoin="round"/>'
-    return f'<path d="M{cx - 5},{cy + 4} V{cy - 1} M{cx},{cy + 4} V{cy - 5} M{cx + 5},{cy + 4} V{cy + 1}" fill="none" stroke="{col}" stroke-width="1.5"/>'
 
 
 def stack(theme: str) -> str:
     c = THEMES[theme]
-    W, H, M, G = 900, 245, 16, 12
-    cw, top, ph, row = 208, 16, 213, 28  # columns at x = 16, 236, 456, 676
+    W, H, M, G = 900, 295, 16, 12
+    cw, top, ph, pitch, pw, pxl = 208, 16, 263, 30, 184, 12  # columns at x = 16, 236, 456, 676
     out = open_svg(W, H, "Languages and capabilities", c, [
-        ".col{animation:spring .8s " + EASE22 + " both}",
+        # transform-only entrance: every column is fully opaque from the first frame
+        "@keyframes colrise{from{transform:translateY(8px)}to{transform:none}}",
+        ".col{animation:colrise .8s " + EASE22 + " both}",
         "@keyframes tsweep{0%{transform:translateX(0)}60%,100%{transform:translateX(440px)}}",
         ".tsw{animation:tsweep 6s ease-in-out infinite both}",
         *[f".col{i}{{animation-delay:{i * 90}ms}} .tsw{i}{{animation-delay:{i * 0.5}s}}" for i in range(4)],
@@ -351,6 +351,7 @@ def stack(theme: str) -> str:
             f'<linearGradient id="tsh"><stop offset="0" stop-color="{c["key"]}" stop-opacity="0"/><stop offset="0.5" stop-color="{c["key"]}" stop-opacity=".16"/><stop offset="1" stop-color="{c["key"]}" stop-opacity="0"/></linearGradient>',
             *[f'<clipPath id="tc{i}"><rect x="1" y="1" width="{cw - 2}" height="{ph - 2}" rx="4"/></clipPath>' for i in range(4)],
             "</defs>"]
+    ink = c["fg"] if theme == "light" else "none"  # dark outline keeps pale brand marks (yellow, cyan) visible on white
     for i, (head, items) in enumerate(STACK):
         x = M + i * (cw + G)
         # position on an outer group: the CSS animation owns `transform` on the inner one and would otherwise reset the translate
@@ -359,10 +360,17 @@ def stack(theme: str) -> str:
         out.append(f'<rect x="0" y="12" width="2" height="16" fill="{c["key"]}"/>')
         out.append(T(14, 25, [("k", head)], "m", 11))
         out.append(f'<line x1="14" y1="38" x2="{cw - 14}" y2="38" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
-        for j, name in enumerate(items):
-            cy = 56 + j * row
-            out.append(micro(i + j, 22, cy, c["key"] if j % 3 == 0 else c["mute"]))
-            out.append(T(38, cy + 4, [("n", name)], "m", 12))
+        for j, (name, cols) in enumerate(items):
+            y = 48 + j * pitch
+            out.append(f'<rect x="{pxl + 0.5}" y="{y + 0.5}" width="{pw - 1}" height="25" rx="6" fill="{cols[0]}" fill-opacity=".10" stroke="{cols[0]}" stroke-opacity=".75" stroke-width="1"/>')
+            mx = pxl + 10
+            if len(cols) == 2:
+                out.append(f'<rect x="{mx}" y="{y + 9}" width="4" height="8" fill="{cols[0]}"/><rect x="{mx + 4}" y="{y + 9}" width="4" height="8" fill="{cols[1]}"/>')
+            else:
+                out.append(f'<rect x="{mx}" y="{y + 9}" width="8" height="8" rx="2" fill="{cols[0]}"/>')
+            if ink != "none":
+                out.append(f'<rect x="{mx - 0.5}" y="{y + 8.5}" width="9" height="9" rx="2" fill="none" stroke="{ink}" stroke-opacity=".3" stroke-width="1"/>')
+            out.append(T(pxl + 26, y + 17, [("n", name)], "m", 11))
         out.append(f'<g clip-path="url(#tc{i})"><g transform="skewX(-20)"><rect class="tsw tsw{i}" x="-120" y="0" width="70" height="{ph}" fill="url(#tsh)"/></g></g>')
         out.append("</g></g>")
     return close_svg(out)
@@ -375,24 +383,24 @@ WEBGUARD = [("URL", "Capture"), ("Feature", "Extraction"), ("CNN-BiLSTM", "+ SVM
 
 def webguard(theme: str) -> str:
     c = THEMES[theme]
-    W, H, M, PX0, PX1 = 900, 115, 24, 400, 836
+    W, H, M, PX0, PX1 = 900, 115, 24, 480, 836
     xs = [PX0 + (PX1 - PX0) * i / 3 for i in range(4)]
     begin, cycle, s0, e0, ny = 0.9, 4.0, 0.05, 0.95, 44
     node_css = [f".nn{i}{{animation:node {cycle}s linear {begin + s0 * cycle + (x - xs[0]) / (xs[-1] - xs[0]) * (e0 - s0) * cycle - 0.16:.2f}s infinite both}}"
                 for i, x in enumerate(xs)]
-    out = open_svg(W, H, "WebGuard: IEEE published, ICIET first prize in cybersecurity", c, [
+    out = open_svg(W, H, "WebGuard: IEEE ICIET 2026 best paper and first prize in cybersecurity, 99.74% accuracy, 4.2ms inference", c, [
         f".enter{{animation:spring .8s {EASE22} both}}",
         ".flow{stroke-dasharray:4 6;animation:flow10 2s linear infinite both}",
         ".bk{animation:radar 2.5s ease-out infinite both}",
         *node_css,
     ])
     out.append('<g class="enter">')
-    out.append(T(M, 30, [("k", "IEEE PUBLISHED \u00b7 ICIET 1ST PRIZE")], "m", 12))
+    out.append(T(M, 30, [("k", "IEEE ICIET 2026 \u00b7 BEST PAPER & 1ST PRIZE (CYBERSECURITY)")], "m", 11))
     out.append(f'<text x="{M}" y="64" class="sn nm">WebGuard</text>')
-    out.append(T(M, 88, [("m2", "Hybrid ML phishing and malware detection.")], "m", 12))
+    out.append(T(M, 88, [("m2", "99.74% accuracy \u00b7 4.2ms inference")], "m", 12))
     out.append(f'<circle cx="{W - 26}" cy="26" r="3.5" fill="{c["key"]}"/>')
     out.append(f'<circle class="o bk" cx="{W - 26}" cy="26" r="3.5" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>')
-    out.append(f'<line x1="{PX0 - 40}" y1="16" x2="{PX0 - 40}" y2="{H - 16}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
+    out.append(f'<line x1="{PX0 - 44}" y1="16" x2="{PX0 - 44}" y2="{H - 16}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
     flow = f"M{xs[0]:.1f},{ny} H{xs[-1]:.1f}"
     out.append(f'<path d="{flow}" stroke="{c["dim"]}" stroke-width="1" fill="none"/>')
     out.append(f'<path class="flow" d="{flow}" stroke="{c["key"]}" stroke-width="1.5" fill="none"/>')
@@ -443,6 +451,7 @@ def main() -> None:
     with open("README.md", encoding="utf-8") as f:
         readme = f.read()
     block = f"<!-- FOUNDATIONAL:START -->\n{foundational_table(repos)}\n<!-- FOUNDATIONAL:END -->"
+    readme = re.sub(r"(\.svg)\?v=\d+", rf"\1?v={ASSET_V}", readme)
     readme, n = re.subn(r"<!-- FOUNDATIONAL:START -->.*?<!-- FOUNDATIONAL:END -->", lambda _: block, readme, flags=re.DOTALL)
     assert n == 1, "README foundational markers missing"
     write("README.md", readme)
