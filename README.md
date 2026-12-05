@@ -58,7 +58,6 @@
 | :--- | :--- | :--- |
 | [webguard-extension](https://github.com/Kr0wd/webguard-extension) | JavaScript | Phishing-detection browser extension: CNN-BiLSTM, SVM and XGBoost ensemble served by Flask. |
 | [cartoon-portfolio](https://github.com/Kr0wd/cartoon-portfolio) | HTML | Static HTML, CSS and JavaScript portfolio of graphic design work. |
-| [taxule_tax](https://github.com/Kr0wd/taxule_tax) | TypeScript | Taxule marketing site in Next.js 16, TypeScript and Tailwind. |
 | [SS](https://github.com/Kr0wd/SS) | C | Two-pass assembler and macro processor in C, with symbol and opcode tables. |
 | [algorush](https://github.com/Kr0wd/algorush) | JavaScript | React and Vite route planner comparing cab, metro and bus options on a map. |
 | [labcodes](https://github.com/Kr0wd/labcodes) | C | Operating-systems lab programs in C: CPU scheduling, paging, banker's algorithm. |
