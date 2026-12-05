@@ -1,4 +1,4 @@
-"""Render the profile SVGs (banner, spec card, stack bento, project and WebGuard cards; dark and light) and the README foundational table.
+"""Render the profile SVGs (banner, spec card, stack bento, project and featured cards; dark and light) and the README foundational table.
 
 Standard library only. Reads live repository metadata from the GitHub API.
 Every SVG is animated with SMIL and CSS only, and is parsed as strict XML before it is written.
@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from html import escape
 
 USER = "Kr0wd"
-ASSET_V = 11  # cache-buster appended to every .svg reference in README.md
+ASSET_V = 12  # cache-buster appended to every .svg reference in README.md
 FLAGSHIP = {"Kr0wd", "OpsPilot", "AegisGraph", "ModelProof", "StreamForge"}
 
 LEFT = 360
@@ -62,6 +62,16 @@ PROJECTS = [
     ("streamforge", "STREAMING ML", "StreamForge",
      ("Bad events go to a dead-letter topic; offsets", "and events commit in one Postgres transaction."),
      [("Kafka",), ("MLflow",), ("Atomic Postgres", "/ events.dlq")]),
+]
+
+# featured row: rendered with the compact 440x155 layout
+FEATURED = [
+    ("webguard", "CYBERSECURITY · IEEE ICIET 2026 1ST PRIZE", "WebGuard",
+     ("99.74% accuracy · 4.2ms inference.", "Hybrid ML phishing and malware detection."),
+     [("URL", "Capture"), ("CNN-BiLSTM", "+ SVM"), ("XGBoost",), ("Verdict",)]),
+    ("lumina", "REAL-TIME DSP & VISUAL SYSTEMS", "Lumina",
+     ("WASAPI loopback audio-reactive LED engine with multi-band AGC,", "WCAG flash governor, and 40 FPS DDP/UDP streaming to WLED/ESP32."),
+     [("WASAPI", "Audio"), ("DSP / AGC",), ("Physics", "FX"), ("40 FPS", "DDP")]),
 ]
 
 
@@ -272,10 +282,12 @@ def card(theme: str, rows: list[tuple[str, str]]) -> str:
 
 # ---------- project cards ----------
 
-def project(theme: str, idx: int, spec: tuple) -> str:
+def project(theme: str, idx: int, spec: tuple, compact: bool = False) -> str:
     slug, cat, name, desc, nodes = spec
     c = THEMES[theme]
-    W, H, M = 442, 195, 24
+    M = 24
+    # vertical metrics: cat, name, first desc line, desc step, desc size, rule, node row, label row, cat size
+    W, H, yc, yn, yd, dp, ds, yr, ny, ly, cs = (440, 155, 28, 52, 70, 13, 10, 92, 108, 130, 11) if compact else (442, 195, 34, 64, 90, 18, 13, 122, 144, 166, 12)
     n, span = len(nodes), (W - 2 * M) / len(nodes)
     xs = [M + span * (i + 0.5) for i in range(n)]
     begin, cycle, s0, e0 = 0.8 + idx * 0.25, 4.0, 0.05, 0.95
@@ -292,15 +304,14 @@ def project(theme: str, idx: int, spec: tuple) -> str:
     out.append('<g class="enter">')
     for bx, by, sx, sy in ((7, 7, 1, 1), (W - 7, H - 7, -1, -1)):
         out.append(f'<path d="M{bx + 10 * sx},{by} H{bx} V{by + 10 * sy}" fill="none" stroke="{c["key"]}" stroke-width="1"/>')
-    out.append(T(M, 34, [("k", cat)], "m", 12))
-    out.append(f'<circle cx="{W - 26}" cy="30" r="3.5" fill="{c["key"]}"/>')
-    out.append(f'<circle class="o bk" cx="{W - 26}" cy="30" r="3.5" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>')
-    out.append(f'<text x="{M}" y="64" class="sn nm">{escape(name)}</text>')
+    out.append(T(M, yc, [("k", cat)], "m", cs))
+    out.append(f'<circle cx="{W - 26}" cy="{yc - 4}" r="3.5" fill="{c["key"]}"/>')
+    out.append(f'<circle class="o bk" cx="{W - 26}" cy="{yc - 4}" r="3.5" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>')
+    out.append(f'<text x="{M}" y="{yn}" class="sn nm">{escape(name)}</text>')
     for i, line in enumerate(desc):
-        out.append(T(M, 90 + i * 18, [("m2", line)], "m", 13))
-    out.append(f'<line x1="{M}" y1="122" x2="{W - M}" y2="122" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
+        out.append(T(M, yd + i * dp, [("m2", line)], "m", ds))
+    out.append(f'<line x1="{M}" y1="{yr}" x2="{W - M}" y2="{yr}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
 
-    ny = 144
     flow = f"M{xs[0]:.1f},{ny} H{xs[-1]:.1f}"
     out.append(f'<path d="{flow}" stroke="{c["dim"]}" stroke-width="1" fill="none"/>')
     out.append(f'<path class="flow" d="{flow}" stroke="{c["key"]}" stroke-width="1.5" fill="none"/>')
@@ -308,7 +319,7 @@ def project(theme: str, idx: int, spec: tuple) -> str:
         out.append(f'<circle cx="{x:.1f}" cy="{ny}" r="4" fill="{c["bg"]}" stroke="{c["key"]}" stroke-width="1.5"/>')
         out.append(f'<circle class="o nn{i}" cx="{x:.1f}" cy="{ny}" r="7" fill="{c["key"]}" fill-opacity=".2" stroke="{c["key"]}" stroke-width="1" opacity="0"/>')
         for j, label in enumerate(labels):
-            out.append(T(round(x, 1), 166 + j * 13, [("n" if j == 0 else "m2", label)], "m", 11, "middle"))
+            out.append(T(round(x, 1), ly + j * 13, [("n" if j == 0 else "m2", label)], "m", 11, "middle"))
     out.append(pulse(c["key"], flow, cycle, begin, s0, e0))
     out.append("</g>")
     return close_svg(out)
@@ -376,49 +387,11 @@ def stack(theme: str) -> str:
     return close_svg(out)
 
 
-# ---------- featured security card ----------
-
-WEBGUARD = [("URL", "Capture"), ("Feature", "Extraction"), ("CNN-BiLSTM", "+ SVM + XGBoost"), ("Threat", "Verdict")]
-
-
-def webguard(theme: str) -> str:
-    c = THEMES[theme]
-    W, H, M, PX0, PX1 = 900, 115, 24, 480, 836
-    xs = [PX0 + (PX1 - PX0) * i / 3 for i in range(4)]
-    begin, cycle, s0, e0, ny = 0.9, 4.0, 0.05, 0.95, 44
-    node_css = [f".nn{i}{{animation:node {cycle}s linear {begin + s0 * cycle + (x - xs[0]) / (xs[-1] - xs[0]) * (e0 - s0) * cycle - 0.16:.2f}s infinite both}}"
-                for i, x in enumerate(xs)]
-    out = open_svg(W, H, "WebGuard: IEEE ICIET 2026 best paper and first prize in cybersecurity, 99.74% accuracy, 4.2ms inference", c, [
-        f".enter{{animation:spring .8s {EASE22} both}}",
-        ".flow{stroke-dasharray:4 6;animation:flow10 2s linear infinite both}",
-        ".bk{animation:radar 2.5s ease-out infinite both}",
-        *node_css,
-    ])
-    out.append('<g class="enter">')
-    out.append(T(M, 30, [("k", "IEEE ICIET 2026 \u00b7 BEST PAPER & 1ST PRIZE (CYBERSECURITY)")], "m", 11))
-    out.append(f'<text x="{M}" y="64" class="sn nm">WebGuard</text>')
-    out.append(T(M, 88, [("m2", "99.74% accuracy \u00b7 4.2ms inference")], "m", 12))
-    out.append(f'<circle cx="{W - 26}" cy="26" r="3.5" fill="{c["key"]}"/>')
-    out.append(f'<circle class="o bk" cx="{W - 26}" cy="26" r="3.5" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>')
-    out.append(f'<line x1="{PX0 - 44}" y1="16" x2="{PX0 - 44}" y2="{H - 16}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
-    flow = f"M{xs[0]:.1f},{ny} H{xs[-1]:.1f}"
-    out.append(f'<path d="{flow}" stroke="{c["dim"]}" stroke-width="1" fill="none"/>')
-    out.append(f'<path class="flow" d="{flow}" stroke="{c["key"]}" stroke-width="1.5" fill="none"/>')
-    for i, (x, labels) in enumerate(zip(xs, WEBGUARD)):
-        out.append(f'<circle cx="{x:.1f}" cy="{ny}" r="4" fill="{c["bg"]}" stroke="{c["key"]}" stroke-width="1.5"/>')
-        out.append(f'<circle class="o nn{i}" cx="{x:.1f}" cy="{ny}" r="7" fill="{c["key"]}" fill-opacity=".2" stroke="{c["key"]}" stroke-width="1" opacity="0"/>')
-        for j, label in enumerate(labels):
-            out.append(T(round(x, 1), 72 + j * 14, [("n" if j == 0 else "m2", label)], "m", 11, "middle"))
-    out.append(pulse(c["key"], flow, cycle, begin, s0, e0))
-    out.append("</g>")
-    return close_svg(out)
-
-
 # ---------- README table + entry point ----------
 
 def foundational_table(repos: list[dict]) -> str:
     by_name = {r["name"]: r for r in repos if not r["fork"]}
-    names = list(FOUNDATIONAL) + [n for n in by_name if n not in FOUNDATIONAL and n not in FLAGSHIP and by_name[n].get("description")]
+    names = list(FOUNDATIONAL) + [n for n in by_name if n not in FOUNDATIONAL and n not in FLAGSHIP and n.lower() != "lumina" and by_name[n].get("description")]
     rows = ["| Repository | Language | Description |", "| :--- | :--- | :--- |"]
     for n in names:
         r = by_name.get(n)
@@ -444,7 +417,8 @@ def main() -> None:
         write(f"assets/banner-{theme}.svg", banner(theme))
         write(f"assets/card-{theme}.svg", card(theme, rows))
         write(f"assets/stack-{theme}.svg", stack(theme))
-        write(f"assets/proj-webguard-{theme}.svg", webguard(theme))
+        for i, spec in enumerate(FEATURED):
+            write(f"assets/proj-{spec[0]}-{theme}.svg", project(theme, len(PROJECTS) + i, spec, compact=True))
         for i, spec in enumerate(PROJECTS):
             write(f"assets/proj-{spec[0]}-{theme}.svg", project(theme, i, spec))
 
