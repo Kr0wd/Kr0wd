@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="115" viewBox="0 0 900 115" role="img" aria-label="WebGuard: IEEE published, ICIET first prize in cybersecurity">
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.sn{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700}
+.s{font-size:14px;fill:#e6edf3} .nm{font-size:22px;fill:#e6edf3}
+.k{fill:#58a6ff;font-weight:700} .d{fill:#484f58} .v{fill:#e6edf3} .n{fill:#e6edf3} .m2{fill:#8b949e}
+.t{fill:#e6edf3;font-weight:800}
+@keyframes rise{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+@keyframes spring{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes radar{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@keyframes halo{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.85;transform:scale(1.35)}}
+@keyframes breathe{0%,100%{opacity:.15}50%{opacity:.85}}
+@keyframes cfade{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes flow10{to{stroke-dashoffset:-20}} @keyframes flow8{to{stroke-dashoffset:-16}}
+@keyframes sweepx{from{transform:translateX(-200px)}to{transform:translateX(1000px)}}
+@keyframes msweep{0%{transform:translateX(0)}60%,100%{transform:translateX(460px)}}
+@keyframes stage{0%,100%{opacity:0}6%,26%{opacity:1}32%{opacity:0}}
+@keyframes node{0%{opacity:0}4%{opacity:1}14%,100%{opacity:0}}
+.o{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse{display:none}}
+.enter{animation:spring .8s cubic-bezier(.22,1,.36,1) both}
+.flow{stroke-dasharray:4 6;animation:flow10 2s linear infinite both}
+.bk{animation:radar 2.5s ease-out infinite both}
+.nn0{animation:node 4.0s linear 0.94s infinite both}
+.nn1{animation:node 4.0s linear 2.14s infinite both}
+.nn2{animation:node 4.0s linear 3.34s infinite both}
+.nn3{animation:node 4.0s linear 4.54s infinite both}
+</style>
+<rect x="0.5" y="0.5" width="899" height="114" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<g class="enter">
+<text x="24" y="30" font-size="12" xml:space="preserve" class="m" textLength="230.4" lengthAdjust="spacing"><tspan class="k">IEEE PUBLISHED · ICIET 1ST PRIZE</tspan></text>
+<text x="24" y="64" class="sn nm">WebGuard</text>
+<text x="24" y="88" font-size="12" xml:space="preserve" class="m" textLength="295.2" lengthAdjust="spacing"><tspan class="m2">Hybrid ML phishing and malware detection.</tspan></text>
+<circle cx="874" cy="26" r="3.5" fill="#58a6ff"/>
+<circle class="o bk" cx="874" cy="26" r="3.5" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0"/>
+<line x1="360" y1="16" x2="360" y2="99" stroke="#30363d" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M400.0,44 H836.0" stroke="#484f58" stroke-width="1" fill="none"/>
+<path class="flow" d="M400.0,44 H836.0" stroke="#58a6ff" stroke-width="1.5" fill="none"/>
+<circle cx="400.0" cy="44" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn0" cx="400.0" cy="44" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<text x="400.0" y="72" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="19.8" lengthAdjust="spacing"><tspan class="n">URL</tspan></text>
+<text x="400.0" y="86" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="46.2" lengthAdjust="spacing"><tspan class="m2">Capture</tspan></text>
+<circle cx="545.3" cy="44" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn1" cx="545.3" cy="44" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<text x="545.3" y="72" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="46.2" lengthAdjust="spacing"><tspan class="n">Feature</tspan></text>
+<text x="545.3" y="86" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="66.0" lengthAdjust="spacing"><tspan class="m2">Extraction</tspan></text>
+<circle cx="690.7" cy="44" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn2" cx="690.7" cy="44" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<text x="690.7" y="72" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="66.0" lengthAdjust="spacing"><tspan class="n">CNN-BiLSTM</tspan></text>
+<text x="690.7" y="86" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="99.0" lengthAdjust="spacing"><tspan class="m2">+ SVM + XGBoost</tspan></text>
+<circle cx="836.0" cy="44" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn3" cx="836.0" cy="44" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<text x="836.0" y="72" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="39.6" lengthAdjust="spacing"><tspan class="n">Threat</tspan></text>
+<text x="836.0" y="86" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="46.2" lengthAdjust="spacing"><tspan class="m2">Verdict</tspan></text>
+<g class="pulse" opacity="0"><circle r="5" fill="#58a6ff" fill-opacity=".2"/><circle r="2.5" fill="#58a6ff"/><animateMotion dur="4.0s" begin="0.9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.95;1" path="M400.0,44 H836.0"/><animate attributeName="opacity" dur="4.0s" begin="0.9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.05;0.080;0.920;0.95;1"/></g>
+</g>
+</svg>

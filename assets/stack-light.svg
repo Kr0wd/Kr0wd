@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-label="Languages and capabilities">
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.sn{font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700}
+.s{font-size:14px;fill:#1f2328} .nm{font-size:22px;fill:#1f2328}
+.k{fill:#0969da;font-weight:700} .d{fill:#8c959f} .v{fill:#1f2328} .n{fill:#1f2328} .m2{fill:#59636e}
+.t{fill:#1f2328;font-weight:800}
+@keyframes rise{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+@keyframes spring{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes radar{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@keyframes halo{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.85;transform:scale(1.35)}}
+@keyframes breathe{0%,100%{opacity:.15}50%{opacity:.85}}
+@keyframes cfade{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes flow10{to{stroke-dashoffset:-20}} @keyframes flow8{to{stroke-dashoffset:-16}}
+@keyframes sweepx{from{transform:translateX(-200px)}to{transform:translateX(1000px)}}
+@keyframes msweep{0%{transform:translateX(0)}60%,100%{transform:translateX(460px)}}
+@keyframes stage{0%,100%{opacity:0}6%,26%{opacity:1}32%{opacity:0}}
+@keyframes node{0%{opacity:0}4%{opacity:1}14%,100%{opacity:0}}
+.o{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse{display:none}}
+.col{animation:spring .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes tsweep{0%{transform:translateX(0)}60%,100%{transform:translateX(440px)}}
+.tsw{animation:tsweep 6s ease-in-out infinite both}
+.col0{animation-delay:0ms} .tsw0{animation-delay:0.0s}
+.col1{animation-delay:90ms} .tsw1{animation-delay:0.5s}
+.col2{animation-delay:180ms} .tsw2{animation-delay:1.0s}
+.col3{animation-delay:270ms} .tsw3{animation-delay:1.5s}
+</style>
+<rect x="0.5" y="0.5" width="899" height="244" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<defs>
+<linearGradient id="tsh"><stop offset="0" stop-color="#0969da" stop-opacity="0"/><stop offset="0.5" stop-color="#0969da" stop-opacity=".16"/><stop offset="1" stop-color="#0969da" stop-opacity="0"/></linearGradient>
+<clipPath id="tc0"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
+<clipPath id="tc1"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
+<clipPath id="tc2"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
+<clipPath id="tc3"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
+</defs>
+<g class="col col0" transform="translate(24,14)">
+<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<rect x="0" y="12" width="2" height="16" fill="#0969da"/>
+<text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="99.0" lengthAdjust="spacing"><tspan class="k">01 // LANGUAGES</tspan></text>
+<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="18" y="52" width="8" height="8" fill="none" stroke="#0969da" stroke-width="1.5"/>
+<text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="43.2" lengthAdjust="spacing"><tspan class="n">Python</tspan></text>
+<path d="M22,79 L27,88 H17 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="88" font-size="12" xml:space="preserve" class="m" textLength="72.0" lengthAdjust="spacing"><tspan class="n">TypeScript</tspan></text>
+<circle cx="22" cy="112" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="116" font-size="12" xml:space="preserve" class="m" textLength="72.0" lengthAdjust="spacing"><tspan class="n">JavaScript</tspan></text>
+<path d="M22,135 L27,140 L22,145 L17,140 Z" fill="none" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="144" font-size="12" xml:space="preserve" class="m" textLength="21.6" lengthAdjust="spacing"><tspan class="n">SQL</tspan></text>
+<path d="M17,172 V167 M22,172 V163 M27,172 V169" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="7.2" lengthAdjust="spacing"><tspan class="n">C</tspan></text>
+<rect x="18" y="192" width="8" height="8" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="200" font-size="12" xml:space="preserve" class="m" textLength="28.8" lengthAdjust="spacing"><tspan class="n">Bash</tspan></text>
+<g clip-path="url(#tc0)"><g transform="skewX(-20)"><rect class="tsw tsw0" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
+</g>
+<g class="col col1" transform="translate(240,14)">
+<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<rect x="0" y="12" width="2" height="16" fill="#0969da"/>
+<text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="132.0" lengthAdjust="spacing"><tspan class="k">02 // AI &amp; RETRIEVAL</tspan></text>
+<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M22,51 L27,60 H17 Z" fill="none" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="64.8" lengthAdjust="spacing"><tspan class="n">LangGraph</tspan></text>
+<circle cx="22" cy="84" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="88" font-size="12" xml:space="preserve" class="m" textLength="57.6" lengthAdjust="spacing"><tspan class="n">pgvector</tspan></text>
+<path d="M22,107 L27,112 L22,117 L17,112 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="116" font-size="12" xml:space="preserve" class="m" textLength="57.6" lengthAdjust="spacing"><tspan class="n">Pydantic</tspan></text>
+<path d="M17,144 V139 M22,144 V135 M27,144 V141" fill="none" stroke="#0969da" stroke-width="1.5"/>
+<text x="38" y="144" font-size="12" xml:space="preserve" class="m" textLength="43.2" lengthAdjust="spacing"><tspan class="n">MLflow</tspan></text>
+<rect x="18" y="164" width="8" height="8" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="72.0" lengthAdjust="spacing"><tspan class="n">NVIDIA NIM</tspan></text>
+<path d="M22,191 L27,200 H17 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="200" font-size="12" xml:space="preserve" class="m" textLength="144.0" lengthAdjust="spacing"><tspan class="n">XGBoost · CNN-BiLSTM</tspan></text>
+<g clip-path="url(#tc1)"><g transform="skewX(-20)"><rect class="tsw tsw1" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
+</g>
+<g class="col col2" transform="translate(456,14)">
+<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<rect x="0" y="12" width="2" height="16" fill="#0969da"/>
+<text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="118.8" lengthAdjust="spacing"><tspan class="k">03 // INFRA &amp; DATA</tspan></text>
+<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="22" cy="56" r="4.5" fill="none" stroke="#0969da" stroke-width="1.5"/>
+<text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="50.4" lengthAdjust="spacing"><tspan class="n">FastAPI</tspan></text>
+<path d="M22,79 L27,84 L22,89 L17,84 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="88" font-size="12" xml:space="preserve" class="m" textLength="86.4" lengthAdjust="spacing"><tspan class="n">Apache Kafka</tspan></text>
+<path d="M17,116 V111 M22,116 V107 M27,116 V113" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="116" font-size="12" xml:space="preserve" class="m" textLength="72.0" lengthAdjust="spacing"><tspan class="n">PostgreSQL</tspan></text>
+<rect x="18" y="136" width="8" height="8" fill="none" stroke="#0969da" stroke-width="1.5"/>
+<text x="38" y="144" font-size="12" xml:space="preserve" class="m" textLength="43.2" lengthAdjust="spacing"><tspan class="n">Docker</tspan></text>
+<path d="M22,163 L27,172 H17 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="100.8" lengthAdjust="spacing"><tspan class="n">GitHub Actions</tspan></text>
+<circle cx="22" cy="196" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="200" font-size="12" xml:space="preserve" class="m" textLength="86.4" lengthAdjust="spacing"><tspan class="n">Linux / WSL2</tspan></text>
+<g clip-path="url(#tc2)"><g transform="skewX(-20)"><rect class="tsw tsw2" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
+</g>
+<g class="col col3" transform="translate(672,14)">
+<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<rect x="0" y="12" width="2" height="16" fill="#0969da"/>
+<text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="151.8" lengthAdjust="spacing"><tspan class="k">04 // DESIGN &amp; FRONTEND</tspan></text>
+<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M22,51 L27,56 L22,61 L17,56 Z" fill="none" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="36.0" lengthAdjust="spacing"><tspan class="n">React</tspan></text>
+<path d="M17,88 V83 M22,88 V79 M27,88 V85" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="88" font-size="12" xml:space="preserve" class="m" textLength="50.4" lengthAdjust="spacing"><tspan class="n">Next.js</tspan></text>
+<rect x="18" y="108" width="8" height="8" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="116" font-size="12" xml:space="preserve" class="m" textLength="115.2" lengthAdjust="spacing"><tspan class="n">SVG / CSS Motion</tspan></text>
+<path d="M22,135 L27,144 H17 Z" fill="none" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="38" y="144" font-size="12" xml:space="preserve" class="m" textLength="108.0" lengthAdjust="spacing"><tspan class="n">UI Architecture</tspan></text>
+<circle cx="22" cy="168" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
+<text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="122.4" lengthAdjust="spacing"><tspan class="n">Real-Time Visuals</tspan></text>
+<g clip-path="url(#tc3)"><g transform="skewX(-20)"><rect class="tsw tsw3" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
+</g>
+</svg>
