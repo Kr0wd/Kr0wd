@@ -16,7 +16,7 @@ USER = "Kr0wd"
 FLAGSHIP = {"Kr0wd", "OpsPilot", "AegisGraph", "ModelProof", "StreamForge"}
 
 LEFT = 360
-PREFIX = 17  # "Key" + space + dots + space; every value starts at this column
+PREFIX = 14  # "Key" + space + dots + space; every value starts at this column
 
 THEMES = {
     "dark": dict(bg="#0d1117", line="#30363d", fg="#e6edf3", key="#58a6ff", dim="#484f58", mute="#8b949e", ok="#3fb950",
@@ -179,15 +179,15 @@ def spec_rows(repos: list[dict], date: str) -> list[tuple[str, str]]:
     own = [r for r in repos if not r["fork"]]
     stars = sum(r["stargazers_count"] for r in own)
     return [
-        ("Role", "AI Systems, Backend & Visual Design Engineer"),
-        ("Domain", "Guardrailed Agents, RAG, LLMOps, Streaming ML"),
+        ("Role", "AI Systems & Visual Design Engineer"),
+        ("Systems", "Guardrailed Agents, RAG, LLMOps, Streaming"),
         ("Languages", "Python, TypeScript, JavaScript, SQL, C, Bash"),
-        ("AI.Runtime", "LangGraph, pgvector, Pydantic, MLflow, NIM"),
-        ("Infra.Data", "FastAPI, Kafka, PostgreSQL, Docker, Actions"),
-        ("Invariants", "Citation Gates, SSRF Guard, Spend Caps, DLQ"),
-        ("Recognition", "IEEE Published \u00b7 ICIET 1st Prize (Cybersecurity)"),
-        ("Public.Repos", f"{len(repos)} ({len(own)} original), {stars} stars"),
-        ("Last.Sync", f"{date} UTC"),
+        ("AI.Stack", "LangGraph, pgvector, Pydantic, MLflow, NIM"),
+        ("Infra", "FastAPI, Kafka, PostgreSQL, Docker, Actions"),
+        ("Craft", "UI Architecture, SVG Motion, Live VJ Systems"),
+        ("Research", "IEEE Published · ICIET 1st Prize (Security)"),
+        ("Repos", f"{len(repos)} public ({len(own)} original), {stars} stars"),
+        ("Synced", f"{date} UTC"),
     ]
 
 
@@ -200,10 +200,13 @@ def card(theme: str, rows: list[tuple[str, str]]) -> str:
         f".cur{{fill:{c['key']};animation:spring .5s {EASE22} .3s both,cfade 1.1s ease-in-out .9s infinite both}}",
         ".brd{animation:breathe 4s ease-in-out infinite both}",
         ".msw{animation:msweep 5s ease-in-out infinite both}",
-        ".fl{stroke-dasharray:4 4;animation:flow8 1.6s linear infinite both}",
-        *[f".st{i}{{animation:stage 4.5s linear {i * 1.5}s infinite both}}" for i in range(3)],
+        "@keyframes wv1{to{transform:translateX(-76px)}} @keyframes wv2{to{transform:translateX(-95px)}} @keyframes wv3{to{transform:translateX(-152px)}}",
+        "@keyframes dash{to{stroke-dashoffset:-16}} @keyframes eq{0%,100%{transform:scaleY(.18)}50%{transform:scaleY(1)}}",
+        ".w1{animation:wv1 3.2s linear infinite both} .w2{animation:wv2 4.8s linear infinite both}",
+        ".w3{stroke-dasharray:3 5;animation:wv3 6.4s linear infinite both,dash .8s linear infinite both}",
+        ".eq{transform-box:fill-box;transform-origin:50% 100%;animation:eq 2s ease-in-out infinite both}",
     ])
-    cell, x0, y0, off = 10, M, 32, 3
+    cell, x0, y0, off = 10, M, 34, 3
     runs = []
     for i, ch in enumerate("KR0WD"):
         for r, bits in enumerate(GLYPHS[ch]):
@@ -223,36 +226,37 @@ def card(theme: str, rows: list[tuple[str, str]]) -> str:
         "</g>",
         # diagonal specular sweep, confined to the glyphs
         '<g mask="url(#glyphs)"><g transform="skewX(-20)"><rect class="msw" x="-90" y="30" width="70" height="80" fill="url(#shim)"/></g></g>',
-        f'<text x="{x0}" y="132" class="sn s">Rahul K J</text>',
-        T(x0, 168, [("m2", "RELIABILITY CONTROL LOOP")], "m", 12),
         # framing border and corner reticles breathe together
         f'<rect class="brd" x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="none" stroke="{c["key"]}" stroke-width="1" opacity=".15"/>',
     ]
     for bx, by, sx, sy in ((7, 7, 1, 1), (W - 7, 7, -1, 1), (7, H - 7, 1, -1), (W - 7, H - 7, -1, -1)):
         out.append(f'<path class="brd" d="M{bx + 10 * sx},{by} H{bx} V{by + 10 * sy}" fill="none" stroke="{c["key"]}" stroke-width="1" opacity=".15"/>')
 
-    # three-stage loop with a return path from stage 3 to stage 1
-    bx, bw, bh, tops = M, 230, 30, (180, 226, 272)
-    cx, rx_ = bx + bw / 2, 300
-    mid = [t + bh / 2 for t in tops]
-    ret = f"M{bx + bw},{mid[2]} H{rx_} V{mid[0]} H{bx + bw + 7}"
-    out.append(f'<path d="{ret}" fill="none" stroke="{c["dim"]}" stroke-width="1"/>')
-    out.append(f'<path class="fl" d="{ret}" fill="none" stroke="{c["key"]}" stroke-width="1" opacity=".8"/>')
-    out.append(f'<polygon points="{bx + bw},{mid[0]} {bx + bw + 7},{mid[0] - 3.5} {bx + bw + 7},{mid[0] + 3.5}" fill="{c["dim"]}"/>')
-    for i, label in enumerate(LOOP):
-        t = tops[i]
-        out.append(f'<rect x="{bx + 0.5}" y="{t + 0.5}" width="{bw}" height="{bh}" rx="3" fill="none" stroke="{c["line"]}" stroke-width="1"/>')
-        out.append(f'<rect class="st{i}" x="{bx + 0.5}" y="{t + 0.5}" width="{bw}" height="{bh}" rx="3" fill="{c["key"]}" fill-opacity=".08" stroke="{c["key"]}" stroke-width="1" opacity="0"/>')
-        out.append(f'<rect x="{bx}" y="{t + 6}" width="2" height="{bh - 12}" fill="{c["key"]}"/>')
-        out.append(T(bx + 14, t + 19, [("m2", f"0{i + 1} "), ("n", label)], "m", 13))
-        if i < 2:
-            out.append(f'<line x1="{cx}" y1="{t + bh}" x2="{cx}" y2="{tops[i + 1] - 7}" stroke="{c["dim"]}" stroke-width="1"/>')
-            out.append(f'<line class="fl" x1="{cx}" y1="{t + bh}" x2="{cx}" y2="{tops[i + 1] - 7}" stroke="{c["key"]}" stroke-width="1" opacity=".8"/>')
-            out.append(f'<polygon points="{cx},{tops[i + 1]} {cx - 3.5},{tops[i + 1] - 7} {cx + 3.5},{tops[i + 1] - 7}" fill="{c["dim"]}"/>')
-    # packets leave each stage just after it lights, and arrive as the next one lights
-    out.append(pulse(c["key"], f"M{cx},{tops[0] + bh} V{tops[1]}", 4.5, 0, .27, .37))
-    out.append(pulse(c["key"], f"M{cx},{tops[1] + bh} V{tops[2]}", 4.5, 0, .60, .70))
-    out.append(pulse(c["key"], f"M{bx + bw},{mid[2]} H{rx_} V{mid[0]} H{bx + bw}", 4.5, 0, .83, .999))
+
+    # signal console: three phase-shifting carriers in a framed viewport, then an 18-bar equalizer
+    vx, vy, vw, vh = 28, 156, 304, 96
+    cy = vy + vh / 2
+    ghost = "#79c0ff" if theme == "dark" else c["key"]
+
+    def carrier(period: int, amp: int) -> str:
+        n = -(-(vw + period) // period) + 1
+        d = f"M{vx},{cy} Q{vx + period / 4},{cy - 2 * amp} {vx + period / 2},{cy}" + "".join(
+            f" T{vx + period * (k + 1) / 2},{cy}" for k in range(1, 2 * n))
+        return d
+
+    out.append(T(vx, 146, [("m2", "SIGNAL // TELEMETRY & VISUAL MODULATION")], "m", 10))
+    out.append(f'<clipPath id="vp"><rect x="{vx}" y="{vy}" width="{vw}" height="{vh}"/></clipPath>')
+    out.append(f'<rect x="{vx + 0.5}" y="{vy + 0.5}" width="{vw - 1}" height="{vh - 1}" fill="none" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
+    out.append(f'<g clip-path="url(#vp)"><line x1="{vx}" y1="{cy}" x2="{vx + vw}" y2="{cy}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
+    out.append(f'<path class="w3" d="{carrier(152, 14)}" fill="none" stroke="{ghost}" stroke-width="1" opacity=".55"/>')
+    out.append(f'<path class="w2" d="{carrier(95, 20)}" fill="none" stroke="{c["ok"]}" stroke-width="1.5"/>')
+    out.append(f'<path class="w1" d="{carrier(76, 30)}" fill="none" stroke="{c["key"]}" stroke-width="1.75"/></g>')
+    pitch = (vw - 10) / 17
+    for i in range(18):
+        dur = 1.4 + ((i * 7) % 13) / 12 * 1.2  # 1.4s..2.6s, irregular across neighbours
+        out.append(f'<rect class="eq" x="{vx + i * pitch:.1f}" y="266" width="10" height="38" fill="{c["key"] if i % 5 else c["ok"]}" '
+                   f'style="animation-duration:{dur:.2f}s;animation-delay:-{i * 0.23:.2f}s"/>')
+    out.append(f'<line x1="{vx}" y1="305.5" x2="{vx + vw}" y2="305.5" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>')
 
     rx, y = LEFT + 24, 52
     out.append(T(rx, y, [("t", "kr0wd@systems")], "m row row-0"))
