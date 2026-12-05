@@ -1,13 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=8">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg?v=8">
-  <img src="./assets/banner-light.svg?v=8" alt="Rahul K J // KR0WD: AI systems and distributed infrastructure engineer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=9">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg?v=9">
+  <img src="./assets/banner-light.svg?v=9" alt="Rahul K J // KR0WD: AI systems and distributed infrastructure engineer" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dark.svg?v=8">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/card-light.svg?v=8">
-  <img src="./assets/card-light.svg?v=8" alt="kr0wd@systems: AI Systems and Backend Engineer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dark.svg?v=9">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/card-light.svg?v=9">
+  <img src="./assets/card-light.svg?v=9" alt="kr0wd@systems: AI Systems and Backend Engineer" width="100%">
 </picture>
 
 <picture>
@@ -21,34 +21,34 @@
 <table>
   <tr>
     <td width="50%"><a href="https://github.com/Kr0wd/OpsPilot"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-opspilot-dark.svg?v=8">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-opspilot-light.svg?v=8">
-      <img src="./assets/proj-opspilot-light.svg?v=8" alt="OpsPilot" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-opspilot-dark.svg?v=9">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-opspilot-light.svg?v=9">
+      <img src="./assets/proj-opspilot-light.svg?v=9" alt="OpsPilot" width="100%">
     </picture></a></td>
     <td width="50%"><a href="https://github.com/Kr0wd/AegisGraph"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-aegisgraph-dark.svg?v=8">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-aegisgraph-light.svg?v=8">
-      <img src="./assets/proj-aegisgraph-light.svg?v=8" alt="AegisGraph" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-aegisgraph-dark.svg?v=9">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-aegisgraph-light.svg?v=9">
+      <img src="./assets/proj-aegisgraph-light.svg?v=9" alt="AegisGraph" width="100%">
     </picture></a></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://github.com/Kr0wd/ModelProof"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-modelproof-dark.svg?v=8">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-modelproof-light.svg?v=8">
-      <img src="./assets/proj-modelproof-light.svg?v=8" alt="ModelProof" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-modelproof-dark.svg?v=9">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-modelproof-light.svg?v=9">
+      <img src="./assets/proj-modelproof-light.svg?v=9" alt="ModelProof" width="100%">
     </picture></a></td>
     <td width="50%"><a href="https://github.com/Kr0wd/StreamForge"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-streamforge-dark.svg?v=8">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-streamforge-light.svg?v=8">
-      <img src="./assets/proj-streamforge-light.svg?v=8" alt="StreamForge" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-streamforge-dark.svg?v=9">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-streamforge-light.svg?v=9">
+      <img src="./assets/proj-streamforge-light.svg?v=9" alt="StreamForge" width="100%">
     </picture></a></td>
   </tr>
 </table>
 
 <a href="https://github.com/Kr0wd/webguard-extension"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-webguard-dark.svg?v=8">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/proj-webguard-light.svg?v=8">
-  <img src="./assets/proj-webguard-light.svg?v=8" alt="WebGuard: IEEE published, ICIET 1st prize in cybersecurity" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-webguard-dark.svg?v=9">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/proj-webguard-light.svg?v=9">
+  <img src="./assets/proj-webguard-light.svg?v=9" alt="WebGuard: IEEE published, ICIET 1st prize in cybersecurity" width="100%">
 </picture></a>
 
 ### Earlier & Foundational Work

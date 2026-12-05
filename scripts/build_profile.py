@@ -141,17 +141,12 @@ def pulse(color: str, path: str, cycle: float, begin: float, s: float, e: float)
 
 def banner(theme: str) -> str:
     c = THEMES[theme]
-    W, H, M = 900, 220, 32
+    W, H, M = 900, 156, 32
     title, sub = "RAHUL K J // KR0WD", "Four public systems. One enforced invariant each."
     glint = c["fg"] if theme == "dark" else c["key"]
-    xs = [M + i * (W - 2 * M) / 3 for i in range(4)]
-    CY = 168  # conduit baseline
     out = open_svg(W, H, "Rahul K J, KR0WD: four public systems, one enforced invariant each", c, [
         f".title{{animation:spring .9s {EASE22} both}} .sub{{animation:spring .7s {EASE22} .25s both}}",
-        f".flow{{stroke-dasharray:4 6;animation:flow10 2.4s linear infinite both}}",
-        ".shim{animation:sweepx 3.2s ease-in-out infinite both}",
         ".halo{animation:radar 2.8s ease-out infinite both}",
-        *[f".nd{i}{{animation:halo 2.4s ease-in-out {i * 0.6}s infinite both}}" for i in range(4)],
     ])
     out += [
         "<defs>",
@@ -165,27 +160,15 @@ def banner(theme: str) -> str:
         f'<stop offset="1" stop-color="{glint}" stop-opacity="0"/>'
         '<animateTransform attributeName="gradientTransform" type="translate" values="0 0;1200 0;1200 0" keyTimes="0;0.8;1" '
         'calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" dur="6s" repeatCount="indefinite"/></linearGradient>',
-        f'<linearGradient id="shg"><stop offset="0" stop-color="{c["key"]}" stop-opacity="0"/><stop offset="0.5" stop-color="{c["key"]}" stop-opacity="0.9"/>'
-        f'<stop offset="1" stop-color="{c["key"]}" stop-opacity="0"/></linearGradient>',
-        f'<clipPath id="rule"><rect x="{M}" y="{CY - 12}" width="{W - 2 * M}" height="24"/></clipPath>',
         "</defs>",
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="5" fill="url(#gb)"/>',
         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="5" fill="url(#spec)" mask="url(#gm)" opacity=".55"/>',
-        T(M, 96, [("t", title)], "m title", 48),
-        f'<text x="{M}" y="134" font-size="16" class="sn m2 sub">{escape(sub)}</text>',
+        T(M, 76, [("t", title)], "m title", 48),
+        f'<text x="{M}" y="112" font-size="16" class="sn m2 sub">{escape(sub)}</text>',
         # live indicator: steady dot with an expanding ring
-        f'<circle cx="{W - M - 8}" cy="40" r="4" fill="{c["key"]}"/>',
-        f'<circle class="o halo" cx="{W - M - 8}" cy="40" r="4" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>',
-        # system connector: rule, flowing dash stream, travelling shimmer, four pulsing nodes
-        f'<line x1="{M}" y1="{CY}" x2="{W - M}" y2="{CY}" stroke="{c["line"]}" stroke-width="1" shape-rendering="crispEdges"/>',
-        f'<line class="flow" x1="{M}" y1="{CY}" x2="{W - M}" y2="{CY}" stroke="{c["key"]}" stroke-width="1.5"/>',
-        f'<g clip-path="url(#rule)"><rect class="shim" x="0" y="{CY - 2}" width="160" height="4" fill="url(#shg)"/></g>',
+        f'<circle cx="{W - M - 8}" cy="36" r="4" fill="{c["key"]}"/>',
+        f'<circle class="o halo" cx="{W - M - 8}" cy="36" r="4" fill="none" stroke="{c["key"]}" stroke-width="1.5" opacity="0"/>',
     ]
-    for i, x in enumerate(xs):
-        out.append(f'<circle class="o nd{i}" cx="{x:.1f}" cy="{CY}" r="6" fill="none" stroke="{c["key"]}" stroke-width="1" opacity="0"/>')
-        out.append(f'<circle cx="{x:.1f}" cy="{CY}" r="3.5" fill="{c["bg"]}" stroke="{c["key"]}" stroke-width="1.5"/>')
-        name, anc = ("OpsPilot", "AegisGraph", "ModelProof", "StreamForge")[i], ("start", "middle", "middle", "end")[i]
-        out.append(T(round(x, 1), CY + 28, [("m2", name)], "m", 12, anc))
     out.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="6" fill="none" stroke="url(#spec)" stroke-width="1"/>')
     return close_svg(out)
 
