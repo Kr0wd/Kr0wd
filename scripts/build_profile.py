@@ -1,4 +1,4 @@
-"""Render the profile SVGs (banner, spec card, stack bento, project and featured cards; dark and light) and the README foundational table.
+"""Render the profile SVGs (banner, spec card, stack bento, project and featured cards; dark and light).
 
 Standard library only. Reads live repository metadata from the GitHub API.
 Every SVG is animated with SMIL and CSS only, and is parsed as strict XML before it is written.
@@ -14,7 +14,6 @@ from html import escape
 
 USER = "Kr0wd"
 ASSET_V = 12  # cache-buster appended to every .svg reference in README.md
-FLAGSHIP = {"Kr0wd", "OpsPilot", "AegisGraph", "ModelProof", "StreamForge"}
 
 LEFT = 360
 PREFIX = 14  # "Key" + space + dots + space; every value starts at this column
@@ -24,18 +23,6 @@ THEMES = {
                  g1="#161b22", g2="#21262d"),
     "light": dict(bg="#f6f8fa", line="#d0d7de", fg="#1f2328", key="#0969da", dim="#8c959f", mute="#59636e", ok="#1a7f37",
                   g1="#eaeef2", g2="#d0d7de"),
-}
-
-# Facts checked against each repository's contents; GitHub carries no description for most of them.
-FOUNDATIONAL = {
-    "webguard-extension": "Phishing-detection browser extension: CNN-BiLSTM, SVM and XGBoost ensemble served by Flask.",
-    "cartoon-portfolio": "Static HTML, CSS and JavaScript portfolio of graphic design work.",
-    "taxule_tax": "Taxule marketing site in Next.js 16, TypeScript and Tailwind.",
-    "project-page-template": "Single-file HTML template for project write-ups with a screenshot carousel.",
-    "SS": "Two-pass assembler and macro processor in C, with symbol and opcode tables.",
-    "algorush": "React and Vite route planner comparing cab, metro and bus options on a map.",
-    "labcodes": "Operating-systems lab programs in C: CPU scheduling, paging, banker's algorithm.",
-    "Lab-Codes": "Data structures in C (stacks, queues, lists, trees, graphs, sorting) plus Java exercises.",
 }
 
 GLYPHS = {
@@ -387,21 +374,7 @@ def stack(theme: str) -> str:
     return close_svg(out)
 
 
-# ---------- README table + entry point ----------
-
-def foundational_table(repos: list[dict]) -> str:
-    by_name = {r["name"]: r for r in repos if not r["fork"]}
-    names = list(FOUNDATIONAL) + [n for n in by_name if n not in FOUNDATIONAL and n not in FLAGSHIP and n.lower() != "lumina" and by_name[n].get("description")]
-    rows = ["| Repository | Language | Description |", "| :--- | :--- | :--- |"]
-    for n in names:
-        r = by_name.get(n)
-        if r is None or not r.get("language"):
-            print(f"skipped {n}: not found or no language", flush=True)
-            continue
-        desc = FOUNDATIONAL.get(n) or r["description"].strip()
-        rows.append(f"| [{n}]({r['html_url']}) | {r['language']} | {desc} |")
-    return "\n".join(rows)
-
+# ---------- entry point ----------
 
 def write(path: str, text: str) -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -424,10 +397,7 @@ def main() -> None:
 
     with open("README.md", encoding="utf-8") as f:
         readme = f.read()
-    block = f"<!-- FOUNDATIONAL:START -->\n{foundational_table(repos)}\n<!-- FOUNDATIONAL:END -->"
     readme = re.sub(r"(\.svg)\?v=\d+", rf"\1?v={ASSET_V}", readme)
-    readme, n = re.subn(r"<!-- FOUNDATIONAL:START -->.*?<!-- FOUNDATIONAL:END -->", lambda _: block, readme, flags=re.DOTALL)
-    assert n == 1, "README foundational markers missing"
     write("README.md", readme)
 
 
