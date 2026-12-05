@@ -352,8 +352,8 @@ def micro(kind: int, cx: float, cy: float, col: str) -> str:
 
 def stack(theme: str) -> str:
     c = THEMES[theme]
-    W, H, M, G = 900, 245, 24, 12
-    cw, top, ph, row = (W - 2 * M - 3 * G) // 4, 14, 217, 28
+    W, H, M, G = 900, 245, 16, 12
+    cw, top, ph, row = 208, 16, 213, 28  # columns at x = 16, 236, 456, 676
     out = open_svg(W, H, "Languages and capabilities", c, [
         ".col{animation:spring .8s " + EASE22 + " both}",
         "@keyframes tsweep{0%{transform:translateX(0)}60%,100%{transform:translateX(440px)}}",
@@ -366,7 +366,8 @@ def stack(theme: str) -> str:
             "</defs>"]
     for i, (head, items) in enumerate(STACK):
         x = M + i * (cw + G)
-        out.append(f'<g class="col col{i}" transform="translate({x},{top})">')
+        # position on an outer group: the CSS animation owns `transform` on the inner one and would otherwise reset the translate
+        out.append(f'<g transform="translate({x},{top})"><g class="col col{i}">')
         out.append(f'<rect x="0.5" y="0.5" width="{cw - 1}" height="{ph - 1}" rx="5" fill="{c["g1"]}" stroke="{c["line"]}" stroke-width="1"/>')
         out.append(f'<rect x="0" y="12" width="2" height="16" fill="{c["key"]}"/>')
         out.append(T(14, 25, [("k", head)], "m", 11))
@@ -376,7 +377,7 @@ def stack(theme: str) -> str:
             out.append(micro(i + j, 22, cy, c["key"] if j % 3 == 0 else c["mute"]))
             out.append(T(38, cy + 4, [("n", name)], "m", 12))
         out.append(f'<g clip-path="url(#tc{i})"><g transform="skewX(-20)"><rect class="tsw tsw{i}" x="-120" y="0" width="70" height="{ph}" fill="url(#tsh)"/></g></g>')
-        out.append("</g>")
+        out.append("</g></g>")
     return close_svg(out)
 
 

@@ -29,16 +29,16 @@
 <rect x="0.5" y="0.5" width="899" height="244" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
 <defs>
 <linearGradient id="tsh"><stop offset="0" stop-color="#0969da" stop-opacity="0"/><stop offset="0.5" stop-color="#0969da" stop-opacity=".16"/><stop offset="1" stop-color="#0969da" stop-opacity="0"/></linearGradient>
-<clipPath id="tc0"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
-<clipPath id="tc1"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
-<clipPath id="tc2"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
-<clipPath id="tc3"><rect x="1" y="1" width="202" height="215" rx="4"/></clipPath>
+<clipPath id="tc0"><rect x="1" y="1" width="206" height="211" rx="4"/></clipPath>
+<clipPath id="tc1"><rect x="1" y="1" width="206" height="211" rx="4"/></clipPath>
+<clipPath id="tc2"><rect x="1" y="1" width="206" height="211" rx="4"/></clipPath>
+<clipPath id="tc3"><rect x="1" y="1" width="206" height="211" rx="4"/></clipPath>
 </defs>
-<g class="col col0" transform="translate(24,14)">
-<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<g transform="translate(16,16)"><g class="col col0">
+<rect x="0.5" y="0.5" width="207" height="212" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
 <rect x="0" y="12" width="2" height="16" fill="#0969da"/>
 <text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="99.0" lengthAdjust="spacing"><tspan class="k">01 // LANGUAGES</tspan></text>
-<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<line x1="14" y1="38" x2="194" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
 <rect x="18" y="52" width="8" height="8" fill="none" stroke="#0969da" stroke-width="1.5"/>
 <text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="43.2" lengthAdjust="spacing"><tspan class="n">Python</tspan></text>
 <path d="M22,79 L27,88 H17 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
@@ -51,13 +51,13 @@
 <text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="7.2" lengthAdjust="spacing"><tspan class="n">C</tspan></text>
 <rect x="18" y="192" width="8" height="8" fill="none" stroke="#59636e" stroke-width="1.5"/>
 <text x="38" y="200" font-size="12" xml:space="preserve" class="m" textLength="28.8" lengthAdjust="spacing"><tspan class="n">Bash</tspan></text>
-<g clip-path="url(#tc0)"><g transform="skewX(-20)"><rect class="tsw tsw0" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
-</g>
-<g class="col col1" transform="translate(240,14)">
-<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<g clip-path="url(#tc0)"><g transform="skewX(-20)"><rect class="tsw tsw0" x="-120" y="0" width="70" height="213" fill="url(#tsh)"/></g></g>
+</g></g>
+<g transform="translate(236,16)"><g class="col col1">
+<rect x="0.5" y="0.5" width="207" height="212" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
 <rect x="0" y="12" width="2" height="16" fill="#0969da"/>
 <text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="132.0" lengthAdjust="spacing"><tspan class="k">02 // AI &amp; RETRIEVAL</tspan></text>
-<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<line x1="14" y1="38" x2="194" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M22,51 L27,60 H17 Z" fill="none" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="64.8" lengthAdjust="spacing"><tspan class="n">LangGraph</tspan></text>
 <circle cx="22" cy="84" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
@@ -70,13 +70,13 @@
 <text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="72.0" lengthAdjust="spacing"><tspan class="n">NVIDIA NIM</tspan></text>
 <path d="M22,191 L27,200 H17 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="38" y="200" font-size="12" xml:space="preserve" class="m" textLength="144.0" lengthAdjust="spacing"><tspan class="n">XGBoost · CNN-BiLSTM</tspan></text>
-<g clip-path="url(#tc1)"><g transform="skewX(-20)"><rect class="tsw tsw1" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
-</g>
-<g class="col col2" transform="translate(456,14)">
-<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<g clip-path="url(#tc1)"><g transform="skewX(-20)"><rect class="tsw tsw1" x="-120" y="0" width="70" height="213" fill="url(#tsh)"/></g></g>
+</g></g>
+<g transform="translate(456,16)"><g class="col col2">
+<rect x="0.5" y="0.5" width="207" height="212" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
 <rect x="0" y="12" width="2" height="16" fill="#0969da"/>
 <text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="118.8" lengthAdjust="spacing"><tspan class="k">03 // INFRA &amp; DATA</tspan></text>
-<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<line x1="14" y1="38" x2="194" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
 <circle cx="22" cy="56" r="4.5" fill="none" stroke="#0969da" stroke-width="1.5"/>
 <text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="50.4" lengthAdjust="spacing"><tspan class="n">FastAPI</tspan></text>
 <path d="M22,79 L27,84 L22,89 L17,84 Z" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round"/>
@@ -89,13 +89,13 @@
 <text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="100.8" lengthAdjust="spacing"><tspan class="n">GitHub Actions</tspan></text>
 <circle cx="22" cy="196" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
 <text x="38" y="200" font-size="12" xml:space="preserve" class="m" textLength="86.4" lengthAdjust="spacing"><tspan class="n">Linux / WSL2</tspan></text>
-<g clip-path="url(#tc2)"><g transform="skewX(-20)"><rect class="tsw tsw2" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
-</g>
-<g class="col col3" transform="translate(672,14)">
-<rect x="0.5" y="0.5" width="203" height="216" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<g clip-path="url(#tc2)"><g transform="skewX(-20)"><rect class="tsw tsw2" x="-120" y="0" width="70" height="213" fill="url(#tsh)"/></g></g>
+</g></g>
+<g transform="translate(676,16)"><g class="col col3">
+<rect x="0.5" y="0.5" width="207" height="212" rx="5" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
 <rect x="0" y="12" width="2" height="16" fill="#0969da"/>
 <text x="14" y="25" font-size="11" xml:space="preserve" class="m" textLength="151.8" lengthAdjust="spacing"><tspan class="k">04 // DESIGN &amp; FRONTEND</tspan></text>
-<line x1="14" y1="38" x2="190" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
+<line x1="14" y1="38" x2="194" y2="38" stroke="#d0d7de" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M22,51 L27,56 L22,61 L17,56 Z" fill="none" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="38" y="60" font-size="12" xml:space="preserve" class="m" textLength="36.0" lengthAdjust="spacing"><tspan class="n">React</tspan></text>
 <path d="M17,88 V83 M22,88 V79 M27,88 V85" fill="none" stroke="#59636e" stroke-width="1.5"/>
@@ -106,6 +106,6 @@
 <text x="38" y="144" font-size="12" xml:space="preserve" class="m" textLength="108.0" lengthAdjust="spacing"><tspan class="n">UI Architecture</tspan></text>
 <circle cx="22" cy="168" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/>
 <text x="38" y="172" font-size="12" xml:space="preserve" class="m" textLength="122.4" lengthAdjust="spacing"><tspan class="n">Real-Time Visuals</tspan></text>
-<g clip-path="url(#tc3)"><g transform="skewX(-20)"><rect class="tsw tsw3" x="-120" y="0" width="70" height="217" fill="url(#tsh)"/></g></g>
-</g>
+<g clip-path="url(#tc3)"><g transform="skewX(-20)"><rect class="tsw tsw3" x="-120" y="0" width="70" height="213" fill="url(#tsh)"/></g></g>
+</g></g>
 </svg>
