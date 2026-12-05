@@ -6,27 +6,54 @@
 .k{fill:#58a6ff;font-weight:700} .d{fill:#484f58} .v{fill:#e6edf3} .n{fill:#e6edf3} .m2{fill:#8b949e}
 .t{fill:#e6edf3;font-weight:800}
 @keyframes rise{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse,.bar{display:none}}
+@keyframes spring{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes radar{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@keyframes halo{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.85;transform:scale(1.35)}}
+@keyframes breathe{0%,100%{opacity:.15}50%{opacity:.85}}
+@keyframes cfade{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes flow10{to{stroke-dashoffset:-20}} @keyframes flow8{to{stroke-dashoffset:-16}}
+@keyframes sweepx{from{transform:translateX(-200px)}to{transform:translateX(1000px)}}
+@keyframes msweep{0%{transform:translateX(0)}60%,100%{transform:translateX(460px)}}
+@keyframes stage{0%,100%{opacity:0}6%,26%{opacity:1}32%{opacity:0}}
+@keyframes node{0%{opacity:0}4%{opacity:1}14%,100%{opacity:0}}
+.o{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse{display:none}}
+.enter{animation:spring .8s cubic-bezier(.22,1,.36,1) 100ms both}
+.flow{stroke-dasharray:4 6;animation:flow10 2s linear infinite both}
+.bk{animation:radar 2.5s ease-out 0.3s infinite both}
+.nn0{animation:node 4.0s linear 1.09s infinite both}
+.nn1{animation:node 4.0s linear 2.29s infinite both}
+.nn2{animation:node 4.0s linear 3.49s infinite both}
+.nn3{animation:node 4.0s linear 4.69s infinite both}
 </style>
 <rect x="0.5" y="0.5" width="441" height="194" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<g class="enter">
 <path d="M17,7 H7 V17" fill="none" stroke="#58a6ff" stroke-width="1"/>
 <path d="M425,188 H435 V178" fill="none" stroke="#58a6ff" stroke-width="1"/>
 <text x="24" y="34" font-size="12" xml:space="preserve" class="m" textLength="86.4" lengthAdjust="spacing"><tspan class="k">STATEFUL RAG</tspan></text>
+<circle cx="416" cy="30" r="3.5" fill="#58a6ff"/>
+<circle class="o bk" cx="416" cy="30" r="3.5" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0"/>
 <text x="24" y="64" class="sn nm">AegisGraph</text>
 <text x="24" y="90" font-size="13" xml:space="preserve" class="m" textLength="358.8" lengthAdjust="spacing"><tspan class="m2">Evidence, verdict and narrative stay separate;</tspan></text>
 <text x="24" y="108" font-size="13" xml:space="preserve" class="m" textLength="304.2" lengthAdjust="spacing"><tspan class="m2">rules, not the LLM, decide the verdict.</tspan></text>
 <line x1="24" y1="122" x2="418" y2="122" stroke="#30363d" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M73.2,144 H368.8" stroke="#484f58" stroke-width="1" fill="none"/>
+<path class="flow" d="M73.2,144 H368.8" stroke="#58a6ff" stroke-width="1.5" fill="none"/>
 <circle cx="73.2" cy="144" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn0" cx="73.2" cy="144" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
 <text x="73.2" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="59.4" lengthAdjust="spacing"><tspan class="n">Indicator</tspan></text>
 <circle cx="171.8" cy="144" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn1" cx="171.8" cy="144" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
 <text x="171.8" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="26.4" lengthAdjust="spacing"><tspan class="n">SSRF</tspan></text>
 <text x="171.8" y="179" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="33.0" lengthAdjust="spacing"><tspan class="m2">Guard</tspan></text>
 <circle cx="270.2" cy="144" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn2" cx="270.2" cy="144" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
 <text x="270.2" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="59.4" lengthAdjust="spacing"><tspan class="n">LangGraph</tspan></text>
 <text x="270.2" y="179" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="66.0" lengthAdjust="spacing"><tspan class="m2">+ pgvector</tspan></text>
 <circle cx="368.8" cy="144" r="4" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nn3" cx="368.8" cy="144" r="7" fill="#58a6ff" fill-opacity=".2" stroke="#58a6ff" stroke-width="1" opacity="0"/>
 <text x="368.8" y="166" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="26.4" lengthAdjust="spacing"><tspan class="n">Risk</tspan></text>
 <text x="368.8" y="179" font-size="11" xml:space="preserve" class="m" text-anchor="middle" textLength="33.0" lengthAdjust="spacing"><tspan class="m2">Score</tspan></text>
-<g class="pulse" opacity="0"><circle r="5" fill="#58a6ff" fill-opacity=".2"/><circle r="2.5" fill="#58a6ff"/><animateMotion dur="4.0s" begin="2.95s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.001;0.5;1" path="M73.2,144 H368.8"/><animate attributeName="opacity" dur="4.0s" begin="2.95s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.001;0.031;0.470;0.5;1"/></g>
+<g class="pulse" opacity="0"><circle r="5" fill="#58a6ff" fill-opacity=".2"/><circle r="2.5" fill="#58a6ff"/><animateMotion dur="4.0s" begin="1.05s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.95;1" path="M73.2,144 H368.8"/><animate attributeName="opacity" dur="4.0s" begin="1.05s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.05;0.080;0.920;0.95;1"/></g>
+</g>
 </svg>

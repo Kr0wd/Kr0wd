@@ -6,16 +6,52 @@
 .k{fill:#58a6ff;font-weight:700} .d{fill:#484f58} .v{fill:#e6edf3} .n{fill:#e6edf3} .m2{fill:#8b949e}
 .t{fill:#e6edf3;font-weight:800}
 @keyframes rise{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse,.bar{display:none}}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0) fill-box}to{clip-path:inset(0 0 0 0) fill-box}}
-@keyframes bar{from{transform:translateX(0)}to{transform:translateX(432.0px)}}
-@keyframes gone{from{opacity:1}to{opacity:0}}
-.title{animation:wipe .9s cubic-bezier(.2,0,0,1) both}
-.bar{animation:bar .9s cubic-bezier(.2,0,0,1) both,gone .2s linear .9s both}
-.sub{animation:rise .3s cubic-bezier(.2,0,0,1) .9s both}
+@keyframes spring{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes radar{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@keyframes halo{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.85;transform:scale(1.35)}}
+@keyframes breathe{0%,100%{opacity:.15}50%{opacity:.85}}
+@keyframes cfade{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes flow10{to{stroke-dashoffset:-20}} @keyframes flow8{to{stroke-dashoffset:-16}}
+@keyframes sweepx{from{transform:translateX(-200px)}to{transform:translateX(1000px)}}
+@keyframes msweep{0%{transform:translateX(0)}60%,100%{transform:translateX(460px)}}
+@keyframes stage{0%,100%{opacity:0}6%,26%{opacity:1}32%{opacity:0}}
+@keyframes node{0%{opacity:0}4%{opacity:1}14%,100%{opacity:0}}
+.o{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse{display:none}}
+.title{animation:spring .9s cubic-bezier(.22,1,.36,1) both} .sub{animation:spring .7s cubic-bezier(.22,1,.36,1) .25s both}
+.flow{stroke-dasharray:4 6;animation:flow10 2.4s linear infinite both}
+.shim{animation:sweepx 3.2s ease-in-out infinite both}
+.halo{animation:radar 2.8s ease-out infinite both}
+.nd0{animation:halo 2.4s ease-in-out 0.0s infinite both}
+.nd1{animation:halo 2.4s ease-in-out 0.6s infinite both}
+.nd2{animation:halo 2.4s ease-in-out 1.2s infinite both}
+.nd3{animation:halo 2.4s ease-in-out 1.7999999999999998s infinite both}
 </style>
 <rect x="0.5" y="0.5" width="899" height="123" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<defs>
+<pattern id="gb" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#161b22" stroke-width="1"/></pattern>
+<pattern id="gw" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-width="1"/></pattern>
+<mask id="gm"><rect width="900" height="124" fill="url(#gw)"/></mask>
+<linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="60"><stop offset="0" stop-color="#e6edf3" stop-opacity="0"/><stop offset="0.5" stop-color="#e6edf3" stop-opacity="0.95"/><stop offset="1" stop-color="#e6edf3" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;1200 0;1200 0" keyTimes="0;0.8;1" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1" dur="6s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="shg"><stop offset="0" stop-color="#58a6ff" stop-opacity="0"/><stop offset="0.5" stop-color="#58a6ff" stop-opacity="0.9"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient>
+<clipPath id="rule"><rect x="32" y="100" width="836" height="24"/></clipPath>
+</defs>
+<rect x="1" y="1" width="898" height="122" rx="5" fill="url(#gb)"/>
+<rect x="1" y="1" width="898" height="122" rx="5" fill="url(#spec)" mask="url(#gm)" opacity=".55"/>
 <text x="32" y="64" font-size="40" xml:space="preserve" class="m title" textLength="432.0" lengthAdjust="spacing"><tspan class="t">RAHUL K J // KR0WD</tspan></text>
-<g class="bar"><rect x="28" y="30" width="10" height="44" fill="#58a6ff" fill-opacity=".2"/><rect x="32" y="32" width="3" height="40" fill="#58a6ff"/></g>
 <text x="32" y="98" font-size="15" class="sn m2 sub">Four public systems. One enforced invariant each.</text>
+<circle cx="860" cy="48" r="4" fill="#58a6ff"/>
+<circle class="o halo" cx="860" cy="48" r="4" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0"/>
+<line x1="32" y1="112" x2="868" y2="112" stroke="#30363d" stroke-width="1" shape-rendering="crispEdges"/>
+<line class="flow" x1="32" y1="112" x2="868" y2="112" stroke="#58a6ff" stroke-width="1.5"/>
+<g clip-path="url(#rule)"><rect class="shim" x="0" y="110" width="160" height="4" fill="url(#shg)"/></g>
+<circle class="o nd0" cx="32.0" cy="112" r="6" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<circle cx="32.0" cy="112" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nd1" cx="310.7" cy="112" r="6" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<circle cx="310.7" cy="112" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nd2" cx="589.3" cy="112" r="6" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<circle cx="589.3" cy="112" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<circle class="o nd3" cx="868.0" cy="112" r="6" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0"/>
+<circle cx="868.0" cy="112" r="3.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+<rect x="0.5" y="0.5" width="899" height="123" rx="6" fill="none" stroke="url(#spec)" stroke-width="1"/>
 </svg>
